@@ -42,10 +42,9 @@ Arti status peminjaman:
 - **Selesai**: pengembalian telah diproses admin.
 - **Ditolak**: pengajuan tidak disetujui.
 
-### Profil dan pengumuman
+### Profil
 
 - Buka **Profil** untuk memperbarui nama, email, telepon, rombel, atau NIS, lalu pilih **Simpan Perubahan**. Username dan role ditampilkan sebagai informasi akun.
-- Buka **Pengumuman** untuk membaca informasi terbaru dari pengelola.
 
 ## 3. Panduan admin
 
@@ -57,7 +56,7 @@ Menu **Dashboard** menampilkan ringkasan jumlah pengguna, kategori, barang, dan 
 
 ### Mengelola barang dan kategori
 
-- Di **Barang**, admin dapat menambah, melihat, mengubah, mencari, memfilter, mengurutkan, dan menghapus data barang. Lengkapi kode, nama, kategori, status, dan informasi lain yang diminta pada formulir.
+- Di **Barang**, admin dapat menambah, melihat, mengubah, mencari, memfilter, mengurutkan, dan menghapus barang dari katalog. Barang dengan peminjaman aktif atau pengajuan yang masih menunggu tidak dapat dihapus. Riwayat peminjaman barang yang dihapus tetap disimpan.
 - Status barang yang digunakan aplikasi adalah **tersedia**, **dipinjam**, dan **rusak**.
 - Di **Pengaturan Kategori**, admin dapat menambah, melihat, mengubah, mencari, dan menghapus kategori. Kategori yang masih dipakai barang tidak dapat dihapus.
 - Periksa kembali data sebelum menyimpan atau menghapus.

@@ -7,14 +7,13 @@ use App\Http\Requests\Admin\ItemRequest;
 use App\Models\Category;
 use App\Models\Item;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
- * CRUD barang (data master). Hanya admin (middleware 'admin' + ItemPolicy).
+ * CRUD barang (data master). Hanya admin melalui middleware 'admin'.
  */
 class ItemController extends Controller
 {
@@ -39,12 +38,10 @@ class ItemController extends Controller
     private const DISK = 'public';
 
     /**
-     * Daftar barang + eager loading kategori + pencarian/filter/pengurutan/pagination.
+     * Daftar barang + eager loading kategori + pencarian/filter/pengurutan.
      */
     public function index(Request $request): View
     {
-        $this->authorize('viewAny', Item::class);
-
         $search = $request->string('search')->trim()->value();
         $categoryId = $request->integer('category') ?: null;
         $status = $request->string('status')->value();
@@ -63,8 +60,7 @@ class ItemController extends Controller
             ->when($categoryId, fn (Builder $query, int $id) => $query->where('category_id', $id))
             ->when($status, fn (Builder $query, string $value) => $query->where('status', $value))
             ->tap(fn (Builder $query) => $this->applySort($query, $sort))
-            ->paginate(15)
-            ->withQueryString();
+            ->get();
 
         return view('admin.items.index', [
             'items' => $items,
@@ -83,8 +79,6 @@ class ItemController extends Controller
      */
     public function create(): View
     {
-        $this->authorize('create', Item::class);
-
         return view('admin.items.create', [
             'categories' => Category::query()->orderBy('name')->get(),
         ]);
@@ -95,8 +89,6 @@ class ItemController extends Controller
      */
     public function store(ItemRequest $request): RedirectResponse
     {
-        $this->authorize('create', Item::class);
-
         $data = $this->extractData($request);
 
         // Upload foto (opsional)
@@ -115,8 +107,6 @@ class ItemController extends Controller
      */
     public function show(Item $item): View
     {
-        $this->authorize('view', $item);
-
         return view('admin.items.show', [
             'item' => $item->load('category')
                 ->loadCount(['loans', 'loans as active_loans_count' => fn (Builder $q) => $q->where('status', 'dipinjam')])
@@ -129,8 +119,6 @@ class ItemController extends Controller
      */
     public function edit(Item $item): View
     {
-        $this->authorize('update', $item);
-
         return view('admin.items.edit', [
             'item' => $item,
             'categories' => Category::query()->orderBy('name')->get(),
@@ -142,8 +130,6 @@ class ItemController extends Controller
      */
     public function update(ItemRequest $request, Item $item): RedirectResponse
     {
-        $this->authorize('update', $item);
-
         $data = $this->extractData($request);
 
         // Foto baru di-upload -> hapus lama + ganti. Tidak ada upload baru -> pertahankan lama (hapus kalau remove_photo).
@@ -161,27 +147,19 @@ class ItemController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
-     * Tidak boleh dihapus jika barang masih dipinjam.
+     * Keluarkan barang dari katalog tanpa menghapus riwayat peminjaman.
      */
     public function destroy(Item $item): RedirectResponse
     {
-        $this->authorize('delete', $item);
-
-        // Pembatasan penghapusan jika barang masih dipinjam.
-        if ($this->isCurrentlyBorrowed($item)) {
-            return back()->with('error', 'Barang masih dipinjam, tidak dapat dihapus.');
+        if ($item->status === 'dipinjam' || $this->hasUnfinishedLoans($item)) {
+            return back()->with('error', 'Barang tidak dapat dihapus karena masih memiliki peminjaman yang belum selesai.');
         }
 
-        try {
-            $this->deletePhoto($item->photo);
-            $item->delete();
-        } catch (QueryException $e) {
-            // Fallback DB restrictOnDelete (mis. masih ada data peminjaman).
-            return back()->with('error', 'Barang tidak dapat dihapus karena masih memiliki data peminjaman.');
-        }
+        $item->delete();
+        $this->deletePhoto($item->photo);
 
-        return redirect()->route('admin.items.index')->with('status', 'Barang berhasil dihapus.');
+        return redirect()->route('admin.items.index')
+            ->with('status', 'Barang dihapus dari katalog. Riwayat peminjaman tetap disimpan.');
     }
 
     /**
@@ -239,12 +217,11 @@ class ItemController extends Controller
     }
 
     /**
-     * Barang sedang dipinjam? (status barang + loan aktif 'dipinjam')
+     * Pengajuan masih berjalan atau barang belum dikembalikan?
      */
-    private function isCurrentlyBorrowed(Item $item): bool
+    private function hasUnfinishedLoans(Item $item): bool
     {
-        return $item->status === 'dipinjam'
-            || $item->loans()->where('status', 'dipinjam')->exists();
+        return $item->loans()->whereIn('status', ['menunggu', 'dipinjam'])->exists();
     }
 
     /**

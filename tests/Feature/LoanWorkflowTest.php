@@ -23,13 +23,18 @@ class LoanWorkflowTest extends TestCase
         $user = User::factory()->create(['name' => 'Budi']);
         $item = $this->item();
 
-        $this->actingAs($user)->get(route('loans.create', ['item' => $item->id]))->assertOk();
+        $this->actingAs($user)->get(route('loans.create', ['item' => $item->id]))
+            ->assertOk()
+            ->assertSee('name="borrow_time"', false)
+            ->assertSee('name="return_time"', false);
 
         $response = $this->actingAs($user)->post(route('loans.store'), [
             'item_id' => $item->id,
             'borrower_name' => 'Budi Santoso',
             'borrow_date' => now()->toDateString(),
+            'borrow_time' => '09:15',
             'return_date' => now()->addWeek()->toDateString(),
+            'return_time' => '16:45',
             'purpose' => 'Praktikum kelas XII',
             'responsibility' => '1',
             'notes' => 'Catatan',
@@ -44,6 +49,24 @@ class LoanWorkflowTest extends TestCase
         $this->assertSame($user->id, $loan->user_id);
     }
 
+    public function test_new_loan_request_does_not_create_notifications(): void
+    {
+        $user = User::factory()->create();
+        $item = $this->item();
+
+        $this->actingAs($user)->post(route('loans.store'), [
+            'item_id' => $item->id,
+            'borrow_date' => now()->toDateString(),
+            'borrow_time' => '09:00',
+            'return_date' => now()->addWeek()->toDateString(),
+            'return_time' => '17:00',
+            'purpose' => 'Keperluan sekolah',
+            'responsibility' => '1',
+        ])->assertRedirect();
+
+        $this->assertDatabaseCount('notifications', 0);
+    }
+
     public function test_cannot_submit_loan_for_unavailable_item(): void
     {
         $user = User::factory()->create();
@@ -51,8 +74,32 @@ class LoanWorkflowTest extends TestCase
 
         $this->actingAs($user)->post(route('loans.store'), [
             'item_id' => $item->id, 'borrower_name' => 'X', 'borrow_date' => now()->toDateString(),
-            'return_date' => now()->addWeek()->toDateString(), 'purpose' => 'X', 'responsibility' => '1',
+            'borrow_time' => '09:00', 'return_date' => now()->addWeek()->toDateString(),
+            'return_time' => '17:00', 'purpose' => 'X', 'responsibility' => '1',
         ])->assertSessionHas('error');
+
+        $this->assertDatabaseCount('loans', 0);
+    }
+
+    public function test_return_time_must_follow_borrow_time(): void
+    {
+        $user = User::factory()->create();
+        $item = $this->item();
+        $today = now()->toDateString();
+
+        $this->actingAs($user)
+            ->from(route('loans.create'))
+            ->post(route('loans.store'), [
+                'item_id' => $item->id,
+                'borrow_date' => $today,
+                'borrow_time' => '15:00',
+                'return_date' => $today,
+                'return_time' => '14:59',
+                'purpose' => 'Keperluan sekolah',
+                'responsibility' => '1',
+            ])
+            ->assertRedirect(route('loans.create'))
+            ->assertSessionHasErrors('return_time');
 
         $this->assertDatabaseCount('loans', 0);
     }
@@ -82,7 +129,11 @@ class LoanWorkflowTest extends TestCase
         $user = User::factory()->create();
         $loan = Loan::factory()->for($user, 'user')->for($this->item())->create(['status' => 'dipinjam']);
 
-        $this->actingAs($user)->post(route('loans.cancel', $loan))->assertForbidden(); // policy cancel false untuk non-menunggu
+        $this->actingAs($user)
+            ->from(route('loans.index'))
+            ->post(route('loans.cancel', $loan))
+            ->assertRedirect(route('loans.index'))
+            ->assertSessionHas('error', 'Hanya peminjaman berstatus menunggu yang dapat dibatalkan.');
 
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'dipinjam']);
     }
@@ -122,6 +173,7 @@ class LoanWorkflowTest extends TestCase
 
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'dipinjam', 'approved_by' => $admin->id]);
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'dipinjam']); // barang jadi dipinjam
+        $this->assertDatabaseCount('notifications', 0);
     }
 
     public function test_admin_can_reject_pending_loan(): void

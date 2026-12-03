@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1835"/>
+      <stop offset="0.62" stop-color="#0F214D"/>
+      <stop offset="1" stop-color="#173A7A"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4F7FC"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#061127" flood-opacity=".28"/>
+    </filter>
+    <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#061127" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- Background and decorative shapes -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1640" cy="170" r="370" fill="#2563EB" opacity=".13"/>
+  <circle cx="1760" cy="880" r="470" fill="#60A5FA" opacity=".08"/>
+  <circle cx="1140" cy="1000" r="270" fill="#2563EB" opacity=".10"/>
+  <path d="M0 862C310 760 555 903 824 840s453-213 694-174 304 168 402 153v261H0Z" fill="#07152F" opacity=".27"/>
+  <g fill="#FFFFFF" opacity=".22">
+    <circle cx="1285" cy="160" r="5"/><circle cx="1350" cy="124" r="4"/><circle cx="1438" cy="196" r="6"/>
+    <circle cx="1816" cy="340" r="5"/><circle cx="1708" cy="420" r="4"/><circle cx="1268" cy="768" r="5"/>
+    <circle cx="1540" cy="920" r="4"/><circle cx="1870" cy="720" r="6"/><circle cx="1170" cy="280" r="4"/>
+  </g>
+
+  <!-- Brand -->
+  <g transform="translate(112 94)">
+    <rect width="66" height="66" rx="20" fill="url(#blue)"/>
+    <text x="33" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="26" font-weight="800">PB</text>
+    <text x="88" y="31" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="28" font-weight="800" letter-spacing=".4">PINJAM</text>
+    <text x="202" y="31" fill="#93C5FD" font-family="Arial, sans-serif" font-size="28" font-weight="800" letter-spacing=".4">barang</text>
+    <text x="88" y="56" fill="#B8C7E2" font-family="Arial, sans-serif" font-size="14" font-weight="500" letter-spacing="2.5">SISTEM PEMINJAMAN BARANG</text>
+  </g>
+
+  <!-- Left copy -->
+  <g font-family="Arial, sans-serif">
+    <rect x="116" y="272" width="314" height="48" rx="24" fill="#FFFFFF" opacity=".10" stroke="#FFFFFF" stroke-opacity=".18"/>
+    <circle cx="143" cy="296" r="7" fill="#34D399"/>
+    <text x="164" y="303" fill="#DBEAFE" font-size="18" font-weight="700" letter-spacing="1.6">PRAKTIS • TERTATA • TERPANTAU</text>
+
+    <text x="112" y="436" fill="#FFFFFF" font-size="76" font-weight="800" letter-spacing="-2">Butuh barang?</text>
+    <text x="112" y="530" fill="#FFFFFF" font-size="76" font-weight="800" letter-spacing="-2">Pinjam lebih</text>
+    <text x="112" y="624" fill="#60A5FA" font-size="84" font-weight="800" letter-spacing="-2">mudah!</text>
+    <text x="116" y="692" fill="#D3DDF0" font-size="25" font-weight="400">Cari barang, ajukan peminjaman, dan pantau statusnya</text>
+    <text x="116" y="730" fill="#D3DDF0" font-size="25" font-weight="400">langsung dalam satu sistem.</text>
+
+    <!-- Feature list -->
+    <g font-size="20" font-weight="600" fill="#EAF1FF">
+      <circle cx="129" cy="802" r="17" fill="#2563EB"/><path d="m121 802 6 6 11-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="158" y="809">Katalog barang mudah dicari</text>
+      <circle cx="475" cy="802" r="17" fill="#2563EB"/><path d="m467 802 6 6 11-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="504" y="809">Status pinjaman transparan</text>
+    </g>
+
+    <!-- CTA -->
+    <rect x="112" y="880" width="420" height="82" rx="20" fill="url(#blue)" filter="url(#smallShadow)"/>
+    <text x="152" y="932" fill="#FFFFFF" font-size="23" font-weight="800" letter-spacing=".5">JELAJAHI KATALOG</text>
+    <path d="M461 906h29v29m-29-29 29 29" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="116" y="1008" fill="#9FB2D2" font-size="16" font-weight="500">Untuk siswa, guru, dan pengelola inventaris</text>
+  </g>
+
+  <!-- Floating feature cards -->
+  <g filter="url(#smallShadow)" font-family="Arial, sans-serif">
+    <g transform="translate(1110 206) rotate(-7)">
+      <rect width="236" height="94" rx="22" fill="#FFFFFF"/>
+      <rect x="18" y="18" width="58" height="58" rx="16" fill="#DBEAFE"/>
+      <path d="m32 42 15-9 16 9-16 9-15-9Zm0 0v17l15 9 16-9V42" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>
+      <text x="91" y="45" fill="#64748B" font-size="14" font-weight="600">KATALOG</text>
+      <text x="91" y="68" fill="#0F214D" font-size="19" font-weight="800">Barang tersedia</text>
+    </g>
+    <g transform="translate(1512 340) rotate(6)">
+      <rect width="264" height="100" rx="22" fill="#FFFFFF"/>
+      <rect x="18" y="20" width="58" height="58" rx="16" fill="#DCFCE7"/>
+      <path d="M34 49h27m-10-10 10 10-10 10" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="91" y="47" fill="#64748B" font-size="14" font-weight="600">PENGAJUAN</text>
+      <text x="91" y="71" fill="#0F214D" font-size="19" font-weight="800">Ajukan dengan mudah</text>
+    </g>
+    <g transform="translate(1403 800) rotate(-5)">
+      <rect width="288" height="104" rx="22" fill="#FFFFFF"/>
+      <rect x="18" y="22" width="58" height="58" rx="16" fill="#FEF3C7"/>
+      <circle cx="47" cy="51" r="16" fill="none" stroke="#D97706" stroke-width="3"/>
+      <path d="M47 41v11l8 5" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+      <text x="91" y="49" fill="#64748B" font-size="14" font-weight="600">PEMANTAUAN</text>
+      <text x="91" y="73" fill="#0F214D" font-size="19" font-weight="800">Cek status kapan saja</text>
+    </g>
+  </g>
+
+  <!-- Main product illustration: catalog dashboard -->
+  <g transform="translate(1140 422) rotate(2 320 205)" filter="url(#shadow)">
+    <rect width="634" height="424" rx="28" fill="url(#card)"/>
+    <path d="M28 0h578a28 28 0 0 1 28 28v40H0V28A28 28 0 0 1 28 0Z" fill="#FFFFFF"/>
+    <circle cx="34" cy="34" r="7" fill="#F87171"/><circle cx="58" cy="34" r="7" fill="#FBBF24"/><circle cx="82" cy="34" r="7" fill="#34D399"/>
+    <rect x="210" y="20" width="254" height="28" rx="14" fill="#F1F5F9"/>
+    <text x="337" y="39" text-anchor="middle" fill="#94A3B8" font-family="Arial, sans-serif" font-size="12">pinjambarang.app / katalog</text>
+    <rect x="0" y="68" width="150" height="356" fill="#0F214D"/>
+    <rect x="20" y="90" width="30" height="30" rx="9" fill="#2563EB"/>
+    <text x="35" y="111" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="11" font-weight="800">PB</text>
+    <text x="60" y="110" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">PINJAMbarang</text>
+    <rect x="16" y="148" width="118" height="34" rx="9" fill="#2563EB"/>
+    <path d="M30 159h14v14H30zM33 155h8" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="53" y="170" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">Katalog</text>
+    <g fill="#AFC2E2" font-family="Arial, sans-serif" font-size="11">
+      <text x="53" y="215">Dashboard</text><text x="53" y="253">Peminjaman</text><text x="53" y="291">Pengumuman</text>
+    </g>
+    <g stroke="#91A8CD" stroke-width="1.5" fill="none" opacity=".85">
+      <rect x="30" y="202" width="13" height="13" rx="3"/><path d="M30 243h13m-13 4h13m-13 4h9"/><path d="M30 279h14v11H30zM33 276h8"/>
+    </g>
+    <text x="180" y="108" fill="#0F214D" font-family="Arial, sans-serif" font-size="22" font-weight="800">Katalog Barang</text>
+    <text x="180" y="132" fill="#64748B" font-family="Arial, sans-serif" font-size="12">Temukan barang yang kamu butuhkan</text>
+    <rect x="180" y="151" width="420" height="42" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="199" cy="170" r="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/><path d="m204 175 5 5" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="216" y="175" fill="#94A3B8" font-family="Arial, sans-serif" font-size="12">Cari nama barang...</text>
+    <g>
+      <rect x="180" y="211" width="196" height="184" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="192" y="223" width="172" height="93" rx="10" fill="#EAF2FF"/>
+      <path d="m233 260 44-25 44 25-44 25-44-25Zm0 0v32l44 24 44-24v-32" fill="#BFDBFE" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>
+      <text x="196" y="341" fill="#94A3B8" font-family="Arial, sans-serif" font-size="10" font-weight="700">ELK-001 • ELEKTRONIK</text>
+      <text x="196" y="363" fill="#0F214D" font-family="Arial, sans-serif" font-size="15" font-weight="800">Proyektor</text>
+      <rect x="196" y="373" width="69" height="16" rx="8" fill="#DCFCE7"/><text x="230" y="384" text-anchor="middle" fill="#16A34A" font-family="Arial, sans-serif" font-size="9" font-weight="700">TERSEDIA</text>
+      <rect x="282" y="370" width="70" height="23" rx="7" fill="#2563EB"/><text x="317" y="385" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="10" font-weight="700">Ajukan</text>
+    </g>
+    <g>
+      <rect x="390" y="211" width="210" height="184" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="402" y="223" width="186" height="93" rx="10" fill="#F0FDF4"/>
+      <path d="M454 249h78v47h-78zM446 296h94v8h-94zM463 242h60v7h-60z" fill="#BBF7D0" stroke="#16A34A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M474 257v30m17-30v30m17-30v30" stroke="#16A34A" stroke-width="2"/>
+      <text x="406" y="341" fill="#94A3B8" font-family="Arial, sans-serif" font-size="10" font-weight="700">OLR-004 • OLAHRAGA</text>
+      <text x="406" y="363" fill="#0F214D" font-family="Arial, sans-serif" font-size="15" font-weight="800">Peralatan olahraga</text>
+      <rect x="406" y="373" width="69" height="16" rx="8" fill="#DCFCE7"/><text x="440" y="384" text-anchor="middle" fill="#16A34A" font-family="Arial, sans-serif" font-size="9" font-weight="700">TERSEDIA</text>
+      <rect x="492" y="370" width="82" height="23" rx="7" fill="#2563EB"/><text x="533" y="385" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="10" font-weight="700">Ajukan</text>
+    </g>
+  </g>
+
+  <!-- Small decorative orbit marks -->
+  <g fill="none" stroke="#93C5FD" stroke-width="3" opacity=".75">
+    <path d="M1070 360a24 24 0 0 1 24-24m-24 24a24 24 0 0 0 24 24"/>
+    <path d="M1786 590a20 20 0 0 1 20-20m-20 20a20 20 0 0 0 20 20"/>
+  </g>
+</svg>

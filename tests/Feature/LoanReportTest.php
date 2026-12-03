@@ -31,9 +31,24 @@ class LoanReportTest extends TestCase
     public function test_report_columns(): void
     {
         $this->assertSame([
-            'Kode Peminjaman', 'Nama Peminjam', 'Nama Barang', 'Kategori', 'Tanggal Peminjaman',
-            'Rencana Tanggal Pengembalian', 'Tanggal Pengembalian Aktual', 'Tujuan Peminjaman', 'Status', 'Nama Approver',
+            'Kode Peminjaman', 'Nama Peminjam', 'Nama Barang', 'Kategori', 'Tanggal dan Jam Peminjaman',
+            'Rencana Tanggal dan Jam Pengembalian', 'Tanggal Pengembalian Aktual', 'Tujuan Peminjaman', 'Status', 'Nama Approver',
         ], LoanReport::headings());
+    }
+
+    public function test_report_includes_borrow_and_return_times(): void
+    {
+        $loan = $this->makeLoan([
+            'borrow_date' => '2026-03-10',
+            'borrow_time' => '09:15:00',
+            'return_date' => '2026-03-10',
+            'return_time' => '16:45:00',
+        ]);
+
+        $row = LoanReport::mapRow($loan);
+
+        $this->assertSame('2026-03-10 09:15', $row['tanggal_peminjaman']);
+        $this->assertSame('2026-03-10 16:45', $row['rencana_tanggal_pengembalian']);
     }
 
     public function test_report_web_page_renders_with_filters(): void
@@ -44,6 +59,18 @@ class LoanReportTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.loans.report', ['status' => 'selesai']))
             ->assertOk()->assertViewHas('loans', fn ($l) => $l->count() === 1);
+    }
+
+    public function test_report_keeps_item_details_after_item_is_removed_from_catalog(): void
+    {
+        $admin = $this->admin();
+        $loan = $this->makeLoan(['status' => 'selesai']);
+        $itemName = $loan->item->name;
+        $loan->item->delete();
+
+        $this->actingAs($admin)->get(route('admin.loans.report'))
+            ->assertOk()
+            ->assertSee($itemName);
     }
 
     public function test_filters_apply_identically_to_web_and_excel(): void

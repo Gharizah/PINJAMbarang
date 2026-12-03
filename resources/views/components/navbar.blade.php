@@ -2,7 +2,6 @@
 
 @php
     $user = auth()->user();
-    $unread = $user ? $user->unreadNotifications->count() : 0;
 @endphp
 
 <header class="topbar">
@@ -20,28 +19,6 @@
                 <input type="search" name="search" value="{{ $searchValue }}" placeholder="Cari...">
             </form>
         @endif
-
-        <div class="relative">
-            <button type="button" class="topbar-bell" data-notif-toggle aria-label="Notifikasi">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-                @if ($unread > 0)
-                    <span class="topbar-bell-badge">{{ $unread > 99 ? '99+' : $unread }}</span>
-                @endif
-            </button>
-            <div class="notif-dropdown" data-notif-menu hidden>
-                <div class="notif-dropdown-header">
-                    <div class="notif-dropdown-title">Notifikasi</div>
-                    <span class="notif-dropdown-mark">{{ $unread }} belum dibaca</span>
-                </div>
-                <div class="max-h-72 overflow-y-auto">
-                    @forelse ($user?->notifications->take(5) ?? [] as $notification)
-                        <x-notification :notification="$notification" />
-                    @empty
-                        <div class="p-4 text-center text-sm text-app-muted">Belum ada notifikasi.</div>
-                    @endforelse
-                </div>
-            </div>
-        </div>
 
         <a href="{{ route('profile.show') }}" class="flex items-center gap-2">
             <span class="sidebar-user-avatar !w-8 !h-8">{{ $user ? strtoupper(substr($user->name, 0, 1)) : '?' }}</span>

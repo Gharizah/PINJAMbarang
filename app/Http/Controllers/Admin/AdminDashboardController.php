@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Announcement;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Loan;
@@ -53,9 +52,6 @@ class AdminDashboardController extends Controller
             'loanCompletedCount' => (int) ($loanCounts->selesai ?? 0),
             'loanRejectedCount' => (int) ($loanCounts->ditolak ?? 0),
             'loanCount' => Loan::count(),
-
-            // Pengumuman
-            'announcementCount' => Announcement::count(),
 
             // Chart.js data
             'loanStatusLabels' => ['menunggu', 'dipinjam', 'selesai', 'ditolak'],

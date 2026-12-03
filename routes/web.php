@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\LoanController as AdminLoanController;
 use App\Http\Controllers\Admin\LoanReportController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CatalogController;
@@ -39,7 +38,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Dashboard user
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
-    // User hanya peminjaman miliknya (Policy LoanPolicy + scope query)
+    // User hanya melihat peminjaman miliknya melalui query yang di-scope.
     Route::get('loans', [LoanController::class, 'index'])->name('loans.index');
     Route::get('loans/create', [LoanController::class, 'create'])->name('loans.create');
     Route::post('loans', [LoanController::class, 'store'])->name('loans.store');
@@ -49,9 +48,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Katalog barang (lihat; CRUD admin)
     Route::get('katalog', [CatalogController::class, 'index'])->name('catalog.index');
     Route::get('katalog/{item}', [CatalogController::class, 'show'])->name('catalog.show');
-
-    // Pengumuman
-    Route::get('announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
 
     // Profil
     Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');

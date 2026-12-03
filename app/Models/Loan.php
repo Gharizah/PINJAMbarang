@@ -16,7 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'user_id',
     'borrower_name',
     'borrow_date',
+    'borrow_time',
     'return_date',
+    'return_time',
     'returned_at',
     'purpose',
     'notes',
@@ -55,7 +57,7 @@ class Loan extends Model
      */
     public function item(): BelongsTo
     {
-        return $this->belongsTo(Item::class);
+        return $this->belongsTo(Item::class)->withTrashed();
     }
 
     /**

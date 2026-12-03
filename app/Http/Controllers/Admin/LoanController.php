@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Loan;
-use App\Notifications\LoanNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,12 +17,10 @@ use Illuminate\View\View;
 class LoanController extends Controller
 {
     /**
-     * Semua pengajuan + filter status + pencarian + pagination.
+     * Semua pengajuan + filter status + pencarian.
      */
     public function index(Request $request): View
     {
-        $this->authorize('viewAny', Loan::class);
-
         $status = $request->string('status')->value();
         $status = in_array($status, ['menunggu', 'dipinjam', 'selesai', 'ditolak'], true) ? $status : null;
         $search = $request->string('search')->trim()->value();
@@ -40,8 +37,7 @@ class LoanController extends Controller
                 });
             })
             ->latest()
-            ->paginate(15)
-            ->withQueryString();
+            ->get();
 
         return view('admin.loans.index', [
             'loans' => $loans,
@@ -59,13 +55,11 @@ class LoanController extends Controller
     /**
      * Setujui peminjaman (menunggu -> dipinjam) dalam SATU database transaction.
      *
-     * Atomic: loan->dipinjam + approved_by + item->dipinjam + activity log + notification.
+     * Atomic: loan->dipinjam + approved_by + item->dipinjam + activity log.
      * Jika proses kedua/langkah berikutnya gagal, SEMUA perubahan dibatalkan (rollback).
      */
     public function approve(Request $request, Loan $loan): RedirectResponse
     {
-        $this->authorize('approve', $loan);
-
         if ($loan->status !== 'menunggu') {
             return back()->with('error', 'Hanya peminjaman berstatus menunggu yang dapat disetujui.');
         }
@@ -88,12 +82,6 @@ class LoanController extends Controller
                 'message' => "Peminjaman {$loan->loan_code} disetujui; barang ".($item?->name ?? '').' jadi dipinjam.',
             ]);
 
-            // 4. buat notification (synchronous database channel, ikut transaction)
-            $loan->user?->notifyNow(new LoanNotification(
-                $loan->fresh() ?? $loan,
-                'loan.approved',
-                "Peminjaman {$loan->loan_code} Anda disetujui.",
-            ));
         });
 
         return back()->with('status', "Peminjaman {$loan->loan_code} disetujui.");
@@ -102,13 +90,11 @@ class LoanController extends Controller
     /**
      * Proses pengembalian (dipinjam -> selesai) dalam SATU database transaction.
      *
-     * Atomic: loan->selesai + returned_at + item->tersedia + activity log + notification.
+     * Atomic: loan->selesai + returned_at + item->tersedia + activity log.
      * Jika proses kedua/langkah berikutnya gagal, SEMUA perubahan dibatalkan (rollback).
      */
     public function returnLoan(Request $request, Loan $loan): RedirectResponse
     {
-        $this->authorize('processReturn', $loan);
-
         if ($loan->status !== 'dipinjam') {
             return back()->with('error', 'Hanya peminjaman berstatus dipinjam yang dapat diproses pengembaliannya.');
         }
@@ -131,12 +117,6 @@ class LoanController extends Controller
                 'message' => "Pengembalian {$loan->loan_code} diproses; barang ".($item?->name ?? '').' kembali tersedia.',
             ]);
 
-            // 4. buat notification (synchronous database channel, ikut transaction)
-            $loan->user?->notifyNow(new LoanNotification(
-                $loan->fresh() ?? $loan,
-                'loan.returned',
-                "Pengembalian {$loan->loan_code} Anda diproses.",
-            ));
         });
 
         return back()->with('status', "Pengembalian {$loan->loan_code} diproses.");
@@ -147,8 +127,6 @@ class LoanController extends Controller
      */
     public function reject(Request $request, Loan $loan): RedirectResponse
     {
-        $this->authorize('reject', $loan);
-
         if ($loan->status !== 'menunggu') {
             return back()->with('error', 'Hanya peminjaman berstatus menunggu yang dapat ditolak.');
         }

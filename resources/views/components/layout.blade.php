@@ -11,7 +11,6 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
     <style>
-        [data-notif-menu][hidden] { display: none; }
         @media (max-width: 768px) {
             .app-shell.sidebar-open .sidebar { transform: translateX(0); }
             .sidebar-overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .4); z-index: 35; }

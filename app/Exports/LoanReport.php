@@ -19,8 +19,8 @@ class LoanReport
             'Nama Peminjam',
             'Nama Barang',
             'Kategori',
-            'Tanggal Peminjaman',
-            'Rencana Tanggal Pengembalian',
+            'Tanggal dan Jam Peminjaman',
+            'Rencana Tanggal dan Jam Pengembalian',
             'Tanggal Pengembalian Aktual',
             'Tujuan Peminjaman',
             'Status',
@@ -40,8 +40,8 @@ class LoanReport
             'nama_peminjam' => $loan->borrower_name,
             'nama_barang' => $loan->item?->name,
             'kategori' => $loan->item?->category?->name,
-            'tanggal_peminjaman' => self::date($loan->borrow_date),
-            'rencana_tanggal_pengembalian' => self::date($loan->return_date),
+            'tanggal_peminjaman' => self::dateTime($loan->borrow_date, $loan->borrow_time),
+            'rencana_tanggal_pengembalian' => self::dateTime($loan->return_date, $loan->return_time),
             'tanggal_pengembalian_aktual' => $loan->returned_at ? $loan->returned_at->format('Y-m-d H:i') : null,
             'tujuan_peminjaman' => $loan->purpose,
             'status' => $loan->status,
@@ -49,8 +49,12 @@ class LoanReport
         ];
     }
 
-    private static function date(?CarbonInterface $date): ?string
+    private static function dateTime(?CarbonInterface $date, ?string $time): ?string
     {
-        return $date?->format('Y-m-d');
+        if ($date === null) {
+            return null;
+        }
+
+        return $date->format('Y-m-d').($time ? ' '.substr($time, 0, 5) : '');
     }
 }

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\ActivityLog;
-use App\Models\Announcement;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Loan;
@@ -118,26 +117,16 @@ class ModelRelationshipsTest extends TestCase
         $this->assertSame('Proyektor Epson', $results->first()->name);
     }
 
-    public function test_announcement_active_scope(): void
-    {
-        Announcement::factory()->create(['status' => 'aktif']);
-        Announcement::factory()->create(['status' => 'arsip']);
-
-        $this->assertCount(1, Announcement::query()->active()->get());
-    }
-
     public function test_factories_create_valid_models(): void
     {
         $category = Category::factory()->create();
         $item = Item::factory()->create();
         $loan = Loan::factory()->create();
-        $announcement = Announcement::factory()->create();
         $log = ActivityLog::factory()->create();
 
         $this->assertModelExists($category);
         $this->assertModelExists($item);
         $this->assertModelExists($loan);
-        $this->assertModelExists($announcement);
         $this->assertModelExists($log);
     }
 }

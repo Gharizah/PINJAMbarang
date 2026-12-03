@@ -14,7 +14,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Daftar user + peminjaman count + pagination.
+     * Daftar user + peminjaman count.
      */
     public function index(): View
     {
@@ -22,7 +22,7 @@ class UserController extends Controller
             'users' => User::query()
                 ->withCount('loans')
                 ->orderBy('name')
-                ->paginate(15),
+                ->get(),
         ]);
     }
 

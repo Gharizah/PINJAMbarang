@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Announcement;
 use App\Models\Item;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -34,8 +33,6 @@ class DashboardController extends Controller
             'loanHistory' => $loans,
             'loanHistoryCount' => $loans->count(),
 
-            // Pengumuman aktif
-            'announcements' => Announcement::query()->active()->orderByNewest()->take(5)->get(),
         ]);
     }
 }

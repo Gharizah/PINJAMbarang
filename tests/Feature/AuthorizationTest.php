@@ -20,6 +20,36 @@ class AuthorizationTest extends TestCase
         $this->actingAs($user)->get(route('admin.dashboard'))->assertForbidden();
     }
 
+    public function test_admin_management_routes_are_protected_by_middleware(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_USER]);
+        $category = Category::factory()->create();
+        $item = Item::factory()->for($category)->create();
+        $loan = Loan::factory()->for($user, 'user')->for($item)->create(['status' => 'menunggu']);
+        $otherUser = User::factory()->create();
+
+        $this->actingAs($user);
+
+        $this->get(route('admin.items.index'))->assertForbidden();
+        $this->post(route('admin.items.store'), [])->assertForbidden();
+        $this->get(route('admin.categories.index'))->assertForbidden();
+        $this->post(route('admin.categories.store'), [])->assertForbidden();
+        $this->get(route('admin.users.index'))->assertForbidden();
+        $this->delete(route('admin.users.destroy', $otherUser))->assertForbidden();
+        $this->get(route('admin.loans.index'))->assertForbidden();
+        $this->post(route('admin.loans.approve', $loan))->assertForbidden();
+        $this->post(route('admin.loans.reject', $loan))->assertForbidden();
+        $this->post(route('admin.loans.return', $loan))->assertForbidden();
+        $this->get(route('admin.loans.report'))->assertForbidden();
+        $this->get(route('admin.loans.report.excel'))->assertForbidden();
+        $this->get(route('admin.loans.report.pdf'))->assertForbidden();
+
+        $this->assertDatabaseHas('items', ['id' => $item->id]);
+        $this->assertDatabaseHas('categories', ['id' => $category->id]);
+        $this->assertDatabaseHas('users', ['id' => $otherUser->id]);
+        $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'menunggu']);
+    }
+
     public function test_admin_can_access_admin_dashboard(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
@@ -72,7 +102,7 @@ class AuthorizationTest extends TestCase
 
         // DELETE
         $this->actingAs($admin)->delete(route('admin.items.destroy', $item))->assertRedirect(route('admin.items.index'));
-        $this->assertDatabaseMissing('items', ['id' => $item->id]);
+        $this->assertSoftDeleted('items', ['id' => $item->id]);
     }
 
     public function test_user_can_view_own_loan(): void
@@ -97,14 +127,15 @@ class AuthorizationTest extends TestCase
         $user = User::factory()->create();
         $other = User::factory()->create();
 
-        $ownLoan = Loan::factory()->for($user, 'user')->create();
+        $ownLoans = Loan::factory()->for($user, 'user')->count(16)->create();
         Loan::factory()->for($other, 'user')->create();
 
         $response = $this->actingAs($user)->get(route('loans.index'))->assertOk();
 
         $loans = $response->viewData('loans');
-        $this->assertCount(1, $loans);
-        $this->assertTrue($loans->contains($ownLoan));
+        $this->assertCount(16, $loans);
+        $this->assertTrue($loans->every(fn (Loan $loan) => $loan->user_id === $user->id));
+        $response->assertSee('data-datatable', false);
     }
 
     public function test_admin_can_view_any_loan(): void

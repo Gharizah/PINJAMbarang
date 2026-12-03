@@ -8,8 +8,8 @@
                     PINJAM<span class="text-blue-300">barang</span>
                 </h1>
                 <p class="text-white/70 text-sm max-w-sm leading-relaxed">
-                    Sistem peminjaman barang untuk siswa, guru, dan admin. Kelola inventaris,
-                    pantau peminjaman, dan ikuti pengumuman dalam satu tempat.
+                    Sistem peminjaman barang untuk siswa, guru, dan admin. Kelola inventaris
+                    dan pantau peminjaman dalam satu tempat.
                 </p>
                 <ul class="mt-6 space-y-2 text-white/80 text-sm">
                     <li>• Katalog barang lengkap</li>

@@ -77,7 +77,9 @@ class CatalogAndLoanRequestTest extends TestCase
             'item_id' => $item->id,
             'purpose' => 'Praktikum',
             'borrow_date' => now()->toDateString(),
+            'borrow_time' => '09:30',
             'return_date' => now()->addWeek()->toDateString(),
+            'return_time' => '17:00',
             'responsibility' => '1',
             'notes' => 'Catatan',
         ]);
@@ -94,6 +96,8 @@ class CatalogAndLoanRequestTest extends TestCase
 
         $loan = Loan::firstOrFail();
         $this->assertStringStartsWith('LN-', $loan->loan_code);
+        $this->assertSame('09:30', substr($loan->borrow_time, 0, 5));
+        $this->assertSame('17:00', substr($loan->return_time, 0, 5));
         $this->assertNull($loan->approved_by);
     }
 
@@ -106,7 +110,9 @@ class CatalogAndLoanRequestTest extends TestCase
             'item_id' => $item->id,
             'purpose' => 'Coba',
             'borrow_date' => now()->toDateString(),
+            'borrow_time' => '09:00',
             'return_date' => now()->addWeek()->toDateString(),
+            'return_time' => '17:00',
             'responsibility' => '1',
         ])->assertSessionHas('error');
 

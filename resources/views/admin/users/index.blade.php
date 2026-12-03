@@ -11,7 +11,7 @@
             <x-empty-state title="Belum ada pengguna" message="Akun yang terdaftar akan muncul di halaman ini." />
         @else
             <div class="table-wrapper">
-                <table class="table">
+                <table class="table" data-datatable>
                     <thead>
                         <tr>
                             <th>Nama</th>
@@ -21,7 +21,7 @@
                             <th>Role</th>
                             <th>Peminjaman</th>
                             <th>Status</th>
-                            <th class="text-right">Aksi</th>
+                            <th class="text-right" data-orderable="false">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -55,7 +55,6 @@
                     </tbody>
                 </table>
             </div>
-            <div class="pagination">{{ $users->links() }}</div>
         @endif
     </x-card>
 @endsection

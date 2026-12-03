@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Announcement;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\User;
@@ -28,6 +27,19 @@ class PagesSmokeTest extends TestCase
         $this->actingAs(User::factory()->admin()->create())->get(route('admin.dashboard'))->assertOk();
     }
 
+    public function test_dashboards_do_not_show_notification_control(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertDontSee('data-notif-toggle');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertDontSee('data-notif-toggle');
+    }
+
     public function test_catalog_pages_render(): void
     {
         $user = User::factory()->create();
@@ -42,11 +54,20 @@ class PagesSmokeTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('profile.show'))->assertOk();
     }
 
-    public function test_announcements_render(): void
+    public function test_announcement_feature_is_removed(): void
     {
-        Announcement::factory()->active()->create();
+        $user = User::factory()->create();
+        $admin = User::factory()->admin()->create();
 
-        $this->actingAs(User::factory()->create())->get(route('announcements.index'))->assertOk();
+        $this->actingAs($user)->get(route('dashboard'))
+            ->assertOk()
+            ->assertDontSee('Pengumuman');
+        $this->actingAs($user)->get('/announcements')->assertNotFound();
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertDontSee('Pengumuman');
+        $this->actingAs($admin)->get('/admin/announcements')->assertNotFound();
     }
 
     public function test_admin_categories_render(): void

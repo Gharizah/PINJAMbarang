@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoanRequest;
 use App\Models\Item;
 use App\Models\Loan;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -21,13 +20,11 @@ class LoanController extends Controller
      */
     public function index(Request $request): View
     {
-        $this->authorize('viewAny', Loan::class);
-
         $loans = $request->user()
             ->loans()
             ->with(['item.category', 'approver'])
             ->latest()
-            ->paginate(15);
+            ->get();
 
         return view('loans.index', ['loans' => $loans]);
     }
@@ -37,8 +34,6 @@ class LoanController extends Controller
      */
     public function create(Request $request): View
     {
-        $this->authorize('create', Loan::class);
-
         $selectedItem = null;
 
         if ($request->filled('item')) {
@@ -61,8 +56,6 @@ class LoanController extends Controller
      */
     public function store(LoanRequest $request): RedirectResponse
     {
-        $this->authorize('create', Loan::class);
-
         $item = Item::query()->findOrFail($request->integer('item_id'));
 
         // Barang harus 'tersedia'; cegah pengajuan untuk barang dipinjam/rusak.
@@ -70,16 +63,16 @@ class LoanController extends Controller
             return back()->with('error', 'Barang tidak tersedia untuk dipinjam.')->withInput();
         }
 
-        /** @var User $user */
         $user = $request->user();
-
         $loan = Loan::create([
             'loan_code' => $this->generateLoanCode(),
             'item_id' => $item->id,
             'user_id' => $user->id,
             'borrower_name' => $request->string('borrower_name')->value() ?: $user->name,
             'borrow_date' => $request->date('borrow_date'),
+            'borrow_time' => $request->string('borrow_time')->value(),
             'return_date' => $request->date('return_date'),
+            'return_time' => $request->string('return_time')->value(),
             'returned_at' => null,
             'purpose' => $request->string('purpose')->value(),
             'notes' => $request->string('notes')->value() ?: null,
@@ -95,9 +88,13 @@ class LoanController extends Controller
     /**
      * Membatalkan peminjaman yang masih menunggu. Hanya pemilik (atau admin).
      */
-    public function cancel(Loan $loan): RedirectResponse
+    public function cancel(Request $request, Loan $loan): RedirectResponse
     {
-        $this->authorize('cancel', $loan);
+        $user = $request->user();
+
+        if (! $user->isAdmin() && $loan->user_id !== $user->id) {
+            abort(403);
+        }
 
         // Hanya peminjaman menunggu yang bisa dibatalkan.
         if ($loan->status !== 'menunggu') {
@@ -111,11 +108,15 @@ class LoanController extends Controller
     }
 
     /**
-     * Detail satu peminjaman. Policy memastikan hanya pemilik (atau admin).
+     * Detail peminjaman hanya untuk pemilik atau admin.
      */
-    public function show(Loan $loan): View
+    public function show(Request $request, Loan $loan): View
     {
-        $this->authorize('view', $loan);
+        $user = $request->user();
+
+        if (! $user->isAdmin() && $loan->user_id !== $user->id) {
+            abort(403);
+        }
 
         return view('loans.show', ['loan' => $loan->load(['item.category', 'approver', 'user'])]);
     }

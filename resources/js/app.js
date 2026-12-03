@@ -1,8 +1,34 @@
 // PINJAMbarang — vanilla JS (tanpa Alpine) + Chart.js.
 
 import Chart from 'chart.js/auto';
+import DataTable from 'datatables.net-dt';
+import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('table[data-datatable]').forEach((table) => {
+        new DataTable(table, {
+            order: [],
+            pageLength: 10,
+            language: {
+                emptyTable: 'Belum ada data',
+                info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
+                infoEmpty: 'Tidak ada data untuk ditampilkan',
+                infoFiltered: '(difilter dari _MAX_ total data)',
+                lengthMenu: 'Tampilkan _MENU_ data',
+                loadingRecords: 'Memuat...',
+                paginate: {
+                    first: 'Pertama',
+                    last: 'Terakhir',
+                    next: 'Berikutnya',
+                    previous: 'Sebelumnya',
+                },
+                processing: 'Memproses...',
+                search: 'Cari:',
+                zeroRecords: 'Data yang cocok tidak ditemukan',
+            },
+        });
+    });
+
     // Sidebar responsif
     const shell = document.getElementById('app-shell');
     const overlay = document.getElementById('sidebar-overlay');
@@ -22,18 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
     overlay?.addEventListener('click', closeSidebar);
-
-    // Notifikasi dropdown
-    document.querySelectorAll('[data-notif-toggle]').forEach((btn) => {
-        btn.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const menu = btn.parentElement?.querySelector('[data-notif-menu]');
-            if (menu) { menu.hidden = !menu.hidden; }
-        });
-    });
-    document.addEventListener('click', () => {
-        document.querySelectorAll('[data-notif-menu]').forEach((menu) => { menu.hidden = true; });
-    });
 
     // Modal konfirmasi
     function openModal(id) {
@@ -61,9 +75,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // ============================================================
-    // Chart.js — render chart pada canvas dengan data-* (dashboard admin)
-    // ============================================================
     document.querySelectorAll('[data-chart]').forEach((canvas) => {
         let labels = [];
         let values = [];

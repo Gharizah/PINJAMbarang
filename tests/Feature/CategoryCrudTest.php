@@ -17,15 +17,15 @@ class CategoryCrudTest extends TestCase
         return User::factory()->admin()->create();
     }
 
-    public function test_admin_can_list_categories_with_pagination(): void
+    public function test_admin_can_list_all_categories_for_datatables(): void
     {
         $admin = $this->admin();
         Category::factory()->count(20)->create();
 
         $response = $this->actingAs($admin)->get(route('admin.categories.index'))->assertOk();
 
-        $this->assertSame(15, $response->viewData('categories')->count());
-        $this->assertSame(2, $response->viewData('categories')->lastPage());
+        $this->assertSame(20, $response->viewData('categories')->count());
+        $response->assertSee('data-datatable', false);
     }
 
     public function test_admin_can_search_categories(): void
@@ -157,6 +157,19 @@ class CategoryCrudTest extends TestCase
 
         $this->assertDatabaseHas('categories', ['id' => $category->id]);
         $this->assertDatabaseCount('items', 1);
+    }
+
+    public function test_category_cannot_be_deleted_when_it_has_removed_items_with_history(): void
+    {
+        $admin = $this->admin();
+        $category = Category::factory()->create();
+        $item = Item::factory()->for($category)->create();
+        $item->delete();
+
+        $this->actingAs($admin)->delete(route('admin.categories.destroy', $category))
+            ->assertSessionHas('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh barang.');
+
+        $this->assertDatabaseHas('categories', ['id' => $category->id]);
     }
 
     public function test_non_admin_cannot_access_category_features(): void

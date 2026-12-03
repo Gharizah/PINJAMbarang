@@ -31,18 +31,15 @@ class LoanReportController extends Controller
      */
     public function index(Request $request): View
     {
-        $this->authorize('viewAny', Loan::class);
-
         $filters = $this->filters($request);
 
         $loans = $this->applyFilters(Loan::query(), $filters)
             ->latest()
-            ->paginate(20)
-            ->withQueryString();
+            ->get();
 
         return view('admin.loans.report', [
             'loans' => $loans,
-            'rows' => $loans->getCollection()->map(fn (Loan $l) => LoanReport::mapRow($l)),
+            'rows' => $loans->map(fn (Loan $l) => LoanReport::mapRow($l)),
             'headings' => LoanReport::headings(),
             'categories' => Category::query()->orderBy('name')->get(),
             'statuses' => self::STATUSES,
@@ -55,8 +52,6 @@ class LoanReportController extends Controller
      */
     public function exportExcel(Request $request): Response
     {
-        $this->authorize('viewAny', Loan::class);
-
         $rows = $this->rows($this->filters($request));
 
         return Excel::download(
@@ -71,8 +66,6 @@ class LoanReportController extends Controller
      */
     public function exportPdf(Request $request): Response
     {
-        $this->authorize('viewAny', Loan::class);
-
         $rows = $this->rows($this->filters($request));
 
         $pdf = Pdf::loadView('pdf.loan-report', [

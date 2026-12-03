@@ -12,17 +12,15 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Data master kategori. Hanya admin (middleware 'admin' + CategoryPolicy).
+ * Data master kategori. Hanya admin melalui middleware 'admin'.
  */
 class CategoryController extends Controller
 {
     /**
-     * Daftar kategori + pencarian + pagination.
+     * Daftar kategori + pencarian.
      */
     public function index(Request $request): View
     {
-        $this->authorize('viewAny', Category::class);
-
         $search = $request->string('search')->trim()->value();
 
         $categories = Category::query()
@@ -35,8 +33,7 @@ class CategoryController extends Controller
                 });
             })
             ->orderBy('name')
-            ->paginate(15)
-            ->withQueryString();
+            ->get();
 
         return view('admin.categories.index', [
             'categories' => $categories,
@@ -49,8 +46,6 @@ class CategoryController extends Controller
      */
     public function show(Category $category): View
     {
-        $this->authorize('view', $category);
-
         return view('admin.categories.show', [
             'category' => $category->loadCount('items')->load(['items' => fn ($q) => $q->latest()->take(10)]),
         ]);
@@ -61,8 +56,6 @@ class CategoryController extends Controller
      */
     public function create(): View
     {
-        $this->authorize('create', Category::class);
-
         return view('admin.categories.create');
     }
 
@@ -71,8 +64,6 @@ class CategoryController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $this->authorize('create', Category::class);
-
         Category::create($this->validateCategory($request));
 
         return redirect()->route('admin.categories.index')->with('status', 'Kategori berhasil ditambahkan.');
@@ -83,8 +74,6 @@ class CategoryController extends Controller
      */
     public function edit(Category $category): View
     {
-        $this->authorize('update', $category);
-
         return view('admin.categories.edit', ['category' => $category]);
     }
 
@@ -93,8 +82,6 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category): RedirectResponse
     {
-        $this->authorize('update', $category);
-
         $category->update($this->validateCategory($request, $category));
 
         return redirect()->route('admin.categories.index')->with('status', 'Kategori berhasil diperbarui.');
@@ -105,10 +92,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category): RedirectResponse
     {
-        $this->authorize('delete', $category);
-
         // Guard aplikasi + restrictOnDelete DB. Kategori yang dipakai barang tidak boleh dihapus.
-        if ($category->items()->exists()) {
+        if ($category->items()->withTrashed()->exists()) {
             return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh barang.');
         }
 
