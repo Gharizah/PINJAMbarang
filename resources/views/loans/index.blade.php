@@ -14,16 +14,26 @@
             <x-empty-state title="Belum ada peminjaman" message="Peminjaman Anda akan muncul di sini." :action="route('catalog.index')" action-label="Ke Katalog" />
         @else
             <div class="table-wrapper">
+<<<<<<< HEAD
                 <table class="table" data-datatable>
                     <thead><tr><th>Kode</th><th>Barang</th><th>Peminjam</th><th>Pinjam</th><th>Kembali</th><th>Status</th><th data-orderable="false"></th></tr></thead>
+=======
+                <table class="table">
+                    <thead><tr><th>Kode</th><th>Barang</th><th>Peminjam</th><th>Pinjam</th><th>Kembali</th><th>Status</th><th></th></tr></thead>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                     <tbody>
                         @foreach ($loans as $loan)
                             <tr>
                                 <td class="font-semibold">{{ $loan->loan_code }}</td>
                                 <td>{{ $loan->item?->name }}</td>
                                 <td>{{ $loan->borrower_name }}</td>
+<<<<<<< HEAD
                                 <td>{{ $loan->borrow_date?->format('d M Y') }}{{ $loan->borrow_time ? ' · '.substr($loan->borrow_time, 0, 5) : '' }}</td>
                                 <td>{{ $loan->return_date?->format('d M Y') }}{{ $loan->return_time ? ' · '.substr($loan->return_time, 0, 5) : '' }}</td>
+=======
+                                <td>{{ $loan->borrow_date?->format('d M Y') }}</td>
+                                <td>{{ $loan->return_date?->format('d M Y') }}</td>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                                 <td><x-badge :status="$loan->status" /></td>
                                 <td class="text-right whitespace-nowrap">
                                     <x-button :href="route('loans.show', $loan)" variant="link" size="sm">Lihat</x-button>
@@ -45,6 +55,10 @@
                     </tbody>
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="pagination">{{ $loans->links() }}</div>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         @endif
     </x-card>
 @endsection

@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+<<<<<<< HEAD
+=======
+use App\Models\Announcement;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\User;
@@ -27,6 +31,7 @@ class PagesSmokeTest extends TestCase
         $this->actingAs(User::factory()->admin()->create())->get(route('admin.dashboard'))->assertOk();
     }
 
+<<<<<<< HEAD
     public function test_dashboards_do_not_show_notification_control(): void
     {
         $this->actingAs(User::factory()->create())
@@ -40,6 +45,8 @@ class PagesSmokeTest extends TestCase
             ->assertDontSee('data-notif-toggle');
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_catalog_pages_render(): void
     {
         $user = User::factory()->create();
@@ -54,6 +61,7 @@ class PagesSmokeTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('profile.show'))->assertOk();
     }
 
+<<<<<<< HEAD
     public function test_announcement_feature_is_removed(): void
     {
         $user = User::factory()->create();
@@ -68,6 +76,13 @@ class PagesSmokeTest extends TestCase
             ->assertOk()
             ->assertDontSee('Pengumuman');
         $this->actingAs($admin)->get('/admin/announcements')->assertNotFound();
+=======
+    public function test_announcements_render(): void
+    {
+        Announcement::factory()->active()->create();
+
+        $this->actingAs(User::factory()->create())->get(route('announcements.index'))->assertOk();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_admin_categories_render(): void

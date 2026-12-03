@@ -4,7 +4,11 @@
     <div class="hero-banner mb-6">
         <div class="hero-banner-eyebrow">Administrasi</div>
         <h1 class="hero-banner-title">Dashboard Admin</h1>
+<<<<<<< HEAD
         <p class="hero-banner-subtitle">Ringkasan kategori, inventaris, dan peminjaman.</p>
+=======
+        <p class="hero-banner-subtitle">Ringkasan kategori, inventaris, peminjaman, & pengumuman.</p>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     </div>
 
     {{-- Barang + Kategori --}}
@@ -13,6 +17,10 @@
         <x-stat-card label="Jumlah Barang" :value="$itemCount" description="total inventaris" />
         <x-stat-card label="Barang Tersedia" :value="$itemAvailableCount" description="status tersedia" />
         <x-stat-card label="Barang Dipinjam" :value="$itemBorrowedCount" description="status dipinjam" />
+<<<<<<< HEAD
+=======
+        <x-stat-card label="Barang Rusak" :value="$itemDamagedCount" description="status rusak" />
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     </div>
 
     {{-- Peminjaman --}}
@@ -22,6 +30,25 @@
         <x-stat-card label="Peminjaman Selesai" :value="$loanCompletedCount" description="sudah kembali" />
     </div>
 
+<<<<<<< HEAD
+=======
+    {{-- Chart.js (npm chart.js) --}}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <x-card title="Status Peminjaman" subtitle="Chart.js">
+            <div class="relative h-64">
+                <canvas id="loanStatusChart" data-chart="doughnut" data-title="Peminjaman"
+                    data-labels="@json($loanStatusLabels)" data-values="@json($loanStatusValues)"></canvas>
+            </div>
+        </x-card>
+        <x-card title="Status Barang" subtitle="Chart.js">
+            <div class="relative h-64">
+                <canvas id="itemStatusChart" data-chart="bar" data-title="Barang"
+                    data-labels="@json($itemStatusLabels)" data-values="@json($itemStatusValues)"></canvas>
+            </div>
+        </x-card>
+    </div>
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     {{-- Pengajuan terbaru --}}
     <x-card title="Pengajuan Terbaru" subtitle="Peminjaman terakhir yang masuk" class="mb-6">
         @if ($recentLoans->isEmpty())
@@ -50,12 +77,22 @@
     </x-card>
 
     {{-- Shortcut --}}
+<<<<<<< HEAD
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+=======
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         <x-card title="Kelola Barang" subtitle="CRUD inventaris">
             <x-button :href="route('admin.items.index')" class="w-full !justify-center">Buka Barang</x-button>
         </x-card>
         <x-card title="Pengaturan Kategori" subtitle="Atur kategori barang">
             <x-button :href="route('admin.categories.index')" class="w-full !justify-center" variant="navy">Buka Kategori</x-button>
         </x-card>
+<<<<<<< HEAD
+=======
+        <x-card title="Pengumuman" subtitle="Info untuk pengguna">
+            <x-button :href="route('announcements.index')" class="w-full !justify-center" variant="outline">Buka Pengumuman</x-button>
+        </x-card>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     </div>
 @endsection

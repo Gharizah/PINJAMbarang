@@ -31,15 +31,29 @@ class LoanReportController extends Controller
      */
     public function index(Request $request): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('viewAny', Loan::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $filters = $this->filters($request);
 
         $loans = $this->applyFilters(Loan::query(), $filters)
             ->latest()
+<<<<<<< HEAD
             ->get();
 
         return view('admin.loans.report', [
             'loans' => $loans,
             'rows' => $loans->map(fn (Loan $l) => LoanReport::mapRow($l)),
+=======
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.loans.report', [
+            'loans' => $loans,
+            'rows' => $loans->getCollection()->map(fn (Loan $l) => LoanReport::mapRow($l)),
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             'headings' => LoanReport::headings(),
             'categories' => Category::query()->orderBy('name')->get(),
             'statuses' => self::STATUSES,
@@ -52,6 +66,11 @@ class LoanReportController extends Controller
      */
     public function exportExcel(Request $request): Response
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('viewAny', Loan::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $rows = $this->rows($this->filters($request));
 
         return Excel::download(
@@ -66,6 +85,11 @@ class LoanReportController extends Controller
      */
     public function exportPdf(Request $request): Response
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('viewAny', Loan::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $rows = $this->rows($this->filters($request));
 
         $pdf = Pdf::loadView('pdf.loan-report', [

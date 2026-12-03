@@ -122,9 +122,13 @@ class PINJAMbarangFeatureTest extends TestCase
             'item_id' => $item->id,
             'borrower_name' => 'Budi Santoso',
             'borrow_date' => now()->toDateString(),
+<<<<<<< HEAD
             'borrow_time' => '09:00',
             'return_date' => now()->addWeek()->toDateString(),
             'return_time' => '17:00',
+=======
+            'return_date' => now()->addWeek()->toDateString(),
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             'purpose' => 'Praktikum',
             'responsibility' => '1',
         ])->assertRedirect();
@@ -188,7 +192,11 @@ class PINJAMbarangFeatureTest extends TestCase
         // barang tidak lengkap
         $this->actingAs($admin)->post(route('admin.items.store'), ['category_id' => $category->id])->assertSessionHasErrors(['code', 'name', 'owner_name', 'status']);
         // peminjaman tidak lengkap
+<<<<<<< HEAD
         $this->actingAs($user)->post(route('loans.store'), ['item_id' => null])->assertSessionHasErrors(['item_id', 'borrow_date', 'borrow_time', 'return_date', 'return_time', 'purpose', 'responsibility']);
+=======
+        $this->actingAs($user)->post(route('loans.store'), ['item_id' => null])->assertSessionHasErrors(['item_id', 'borrow_date', 'return_date', 'purpose', 'responsibility']);
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         // login tidak lengkap
         $this->app['auth']->forgetGuards();
         $this->post(route('login.store'), [])->assertSessionHasErrors(['login', 'password']);

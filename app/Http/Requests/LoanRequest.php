@@ -4,8 +4,11 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+<<<<<<< HEAD
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Validator;
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
 class LoanRequest extends FormRequest
 {
@@ -30,14 +33,19 @@ class LoanRequest extends FormRequest
             'borrower_name' => ['nullable', 'string', 'max:100'],
             'purpose' => ['required', 'string', 'max:1000'],
             'borrow_date' => ['required', 'date', 'after_or_equal:today'],
+<<<<<<< HEAD
             'borrow_time' => ['required', 'date_format:H:i'],
             'return_date' => ['required', 'date', 'after_or_equal:borrow_date'],
             'return_time' => ['required', 'date_format:H:i'],
+=======
+            'return_date' => ['required', 'date', 'after_or_equal:borrow_date'],
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             'notes' => ['nullable', 'string', 'max:1000'],
             // loans.responsibility NOT NULL tanpa default di schema
             'responsibility' => ['required', 'boolean'],
         ];
     }
+<<<<<<< HEAD
 
     /**
      * Ensure the return time follows the borrowing time when both dates are the same.
@@ -74,4 +82,6 @@ class LoanRequest extends FormRequest
             'return_time.date_format' => 'Jam kembali harus menggunakan format jam dan menit.',
         ];
     }
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 }

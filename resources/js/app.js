@@ -1,6 +1,7 @@
 // PINJAMbarang — vanilla JS (tanpa Alpine) + Chart.js.
 
 import Chart from 'chart.js/auto';
+<<<<<<< HEAD
 import DataTable from 'datatables.net-dt';
 import 'datatables.net-dt/css/dataTables.dataTables.css';
 
@@ -29,6 +30,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+=======
+
+document.addEventListener('DOMContentLoaded', function () {
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     // Sidebar responsif
     const shell = document.getElementById('app-shell');
     const overlay = document.getElementById('sidebar-overlay');
@@ -49,6 +54,21 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     overlay?.addEventListener('click', closeSidebar);
 
+<<<<<<< HEAD
+=======
+    // Notifikasi dropdown
+    document.querySelectorAll('[data-notif-toggle]').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const menu = btn.parentElement?.querySelector('[data-notif-menu]');
+            if (menu) { menu.hidden = !menu.hidden; }
+        });
+    });
+    document.addEventListener('click', () => {
+        document.querySelectorAll('[data-notif-menu]').forEach((menu) => { menu.hidden = true; });
+    });
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     // Modal konfirmasi
     function openModal(id) {
         const modal = document.getElementById(id);
@@ -75,6 +95,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+<<<<<<< HEAD
+=======
+    // ============================================================
+    // Chart.js — render chart pada canvas dengan data-* (dashboard admin)
+    // ============================================================
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     document.querySelectorAll('[data-chart]').forEach((canvas) => {
         let labels = [];
         let values = [];

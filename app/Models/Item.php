@@ -10,7 +10,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\SoftDeletes;
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
 #[Fillable(['category_id', 'code', 'name', 'owner_name', 'location', 'description', 'photo', 'status'])]
 class Item extends Model
@@ -18,8 +21,11 @@ class Item extends Model
     /** @use HasFactory<ItemFactory> */
     use HasFactory;
 
+<<<<<<< HEAD
     use SoftDeletes;
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     /**
      * @return array<string, string>
      */

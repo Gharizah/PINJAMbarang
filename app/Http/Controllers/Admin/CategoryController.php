@@ -12,15 +12,28 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
+<<<<<<< HEAD
  * Data master kategori. Hanya admin melalui middleware 'admin'.
+=======
+ * Data master kategori. Hanya admin (middleware 'admin' + CategoryPolicy).
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
  */
 class CategoryController extends Controller
 {
     /**
+<<<<<<< HEAD
      * Daftar kategori + pencarian.
      */
     public function index(Request $request): View
     {
+=======
+     * Daftar kategori + pencarian + pagination.
+     */
+    public function index(Request $request): View
+    {
+        $this->authorize('viewAny', Category::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $search = $request->string('search')->trim()->value();
 
         $categories = Category::query()
@@ -33,7 +46,12 @@ class CategoryController extends Controller
                 });
             })
             ->orderBy('name')
+<<<<<<< HEAD
             ->get();
+=======
+            ->paginate(15)
+            ->withQueryString();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
         return view('admin.categories.index', [
             'categories' => $categories,
@@ -46,6 +64,11 @@ class CategoryController extends Controller
      */
     public function show(Category $category): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('view', $category);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.categories.show', [
             'category' => $category->loadCount('items')->load(['items' => fn ($q) => $q->latest()->take(10)]),
         ]);
@@ -56,6 +79,11 @@ class CategoryController extends Controller
      */
     public function create(): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('create', Category::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.categories.create');
     }
 
@@ -64,6 +92,11 @@ class CategoryController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('create', Category::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         Category::create($this->validateCategory($request));
 
         return redirect()->route('admin.categories.index')->with('status', 'Kategori berhasil ditambahkan.');
@@ -74,6 +107,11 @@ class CategoryController extends Controller
      */
     public function edit(Category $category): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('update', $category);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.categories.edit', ['category' => $category]);
     }
 
@@ -82,6 +120,11 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('update', $category);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $category->update($this->validateCategory($request, $category));
 
         return redirect()->route('admin.categories.index')->with('status', 'Kategori berhasil diperbarui.');
@@ -92,8 +135,15 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category): RedirectResponse
     {
+<<<<<<< HEAD
         // Guard aplikasi + restrictOnDelete DB. Kategori yang dipakai barang tidak boleh dihapus.
         if ($category->items()->withTrashed()->exists()) {
+=======
+        $this->authorize('delete', $category);
+
+        // Guard aplikasi + restrictOnDelete DB. Kategori yang dipakai barang tidak boleh dihapus.
+        if ($category->items()->exists()) {
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh barang.');
         }
 

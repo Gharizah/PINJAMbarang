@@ -17,15 +17,24 @@ class CategoryCrudTest extends TestCase
         return User::factory()->admin()->create();
     }
 
+<<<<<<< HEAD
     public function test_admin_can_list_all_categories_for_datatables(): void
+=======
+    public function test_admin_can_list_categories_with_pagination(): void
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     {
         $admin = $this->admin();
         Category::factory()->count(20)->create();
 
         $response = $this->actingAs($admin)->get(route('admin.categories.index'))->assertOk();
 
+<<<<<<< HEAD
         $this->assertSame(20, $response->viewData('categories')->count());
         $response->assertSee('data-datatable', false);
+=======
+        $this->assertSame(15, $response->viewData('categories')->count());
+        $this->assertSame(2, $response->viewData('categories')->lastPage());
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_admin_can_search_categories(): void
@@ -159,6 +168,7 @@ class CategoryCrudTest extends TestCase
         $this->assertDatabaseCount('items', 1);
     }
 
+<<<<<<< HEAD
     public function test_category_cannot_be_deleted_when_it_has_removed_items_with_history(): void
     {
         $admin = $this->admin();
@@ -172,6 +182,8 @@ class CategoryCrudTest extends TestCase
         $this->assertDatabaseHas('categories', ['id' => $category->id]);
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_non_admin_cannot_access_category_features(): void
     {
         $user = User::factory()->create();

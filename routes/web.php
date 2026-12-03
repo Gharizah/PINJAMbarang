@@ -6,6 +6,10 @@ use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\LoanController as AdminLoanController;
 use App\Http\Controllers\Admin\LoanReportController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\AnnouncementController;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CatalogController;
@@ -38,7 +42,11 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Dashboard user
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
+<<<<<<< HEAD
     // User hanya melihat peminjaman miliknya melalui query yang di-scope.
+=======
+    // User hanya peminjaman miliknya (Policy LoanPolicy + scope query)
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     Route::get('loans', [LoanController::class, 'index'])->name('loans.index');
     Route::get('loans/create', [LoanController::class, 'create'])->name('loans.create');
     Route::post('loans', [LoanController::class, 'store'])->name('loans.store');
@@ -49,6 +57,12 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('katalog', [CatalogController::class, 'index'])->name('catalog.index');
     Route::get('katalog/{item}', [CatalogController::class, 'show'])->name('catalog.show');
 
+<<<<<<< HEAD
+=======
+    // Pengumuman
+    Route::get('announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     // Profil
     Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');

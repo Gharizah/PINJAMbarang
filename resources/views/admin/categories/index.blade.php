@@ -23,8 +23,13 @@
             <x-empty-state title="Kategori tidak ditemukan" message="Coba kata kunci lain atau buat kategori baru." :action="route('admin.categories.create')" action-label="Buat Kategori" />
         @else
             <div class="table-wrapper">
+<<<<<<< HEAD
                 <table class="table" data-datatable>
                     <thead><tr><th>Nama</th><th>Slug</th><th>Barang</th><th>Deskripsi</th><th class="text-right" data-orderable="false">Aksi</th></tr></thead>
+=======
+                <table class="table">
+                    <thead><tr><th>Nama</th><th>Slug</th><th>Barang</th><th>Deskripsi</th><th class="text-right">Aksi</th></tr></thead>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                     <tbody>
                         @foreach ($categories as $category)
                             <tr>
@@ -51,6 +56,11 @@
                     </tbody>
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            {{-- Pagination --}}
+            <div class="pagination">{{ $categories->links() }}</div>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         @endif
     </x-card>
 @endsection

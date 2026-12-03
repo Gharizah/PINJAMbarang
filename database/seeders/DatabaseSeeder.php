@@ -13,7 +13,11 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      *
      * Urutan penting karena foreign key:
+<<<<<<< HEAD
      * users -> categories -> items -> loans -> activity_logs
+=======
+     * users -> categories -> items -> announcements -> loans -> activity_logs -> notifications
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
      */
     public function run(): void
     {
@@ -21,8 +25,15 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CategorySeeder::class,
             ItemSeeder::class,
+<<<<<<< HEAD
             LoanSeeder::class,
             ActivityLogSeeder::class,
+=======
+            AnnouncementSeeder::class,
+            LoanSeeder::class,
+            ActivityLogSeeder::class,
+            NotificationSeeder::class,
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         ]);
 
         $this->command?->info('Seed selesai.');

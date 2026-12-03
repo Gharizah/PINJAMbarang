@@ -11,13 +11,21 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+<<<<<<< HEAD
+=======
+use Illuminate\Notifications\Notifiable;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
 #[Fillable(['username', 'name', 'email', 'phone', 'class_unit', 'nis', 'password', 'user_type'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
+<<<<<<< HEAD
     use HasFactory;
+=======
+    use HasFactory, Notifiable;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
     public const ROLE_ADMIN = 'admin';
 

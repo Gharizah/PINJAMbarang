@@ -45,7 +45,11 @@
             <x-empty-state title="Tidak ada data peminjaman" message="Sesuaikan filter." />
         @else
             <div class="table-wrapper">
+<<<<<<< HEAD
                 <table class="table" data-datatable>
+=======
+                <table class="table">
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                     <thead><tr>@foreach ($headings as $h)<th>{{ $h }}</th>@endforeach</tr></thead>
                     <tbody>
                         @foreach ($rows as $row)
@@ -54,6 +58,10 @@
                     </tbody>
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="pagination">{{ $loans->links() }}</div>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         @endif
     </x-card>
 @endsection

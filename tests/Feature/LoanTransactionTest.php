@@ -7,6 +7,10 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Loan;
 use App\Models\User;
+<<<<<<< HEAD
+=======
+use App\Notifications\LoanNotification;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +32,10 @@ class LoanTransactionTest extends TestCase
         $item = $this->item(['status' => 'tersedia']);
         $loan = Loan::factory()->for($borrower, 'user')->for($item)->create(['status' => 'menunggu']);
 
+<<<<<<< HEAD
+=======
+        $notifBefore = DB::table('notifications')->count();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $logBefore = ActivityLog::count();
 
         $this->actingAs($admin)->post(route('admin.loans.approve', $loan))->assertSessionHas('status');
@@ -39,7 +47,17 @@ class LoanTransactionTest extends TestCase
         // activity log dibuat
         $this->assertSame($logBefore + 1, ActivityLog::count());
         $this->assertDatabaseHas('activity_logs', ['user_id' => $admin->id, 'title' => 'Peminjaman disetujui']);
+<<<<<<< HEAD
         $this->assertDatabaseCount('notifications', 0);
+=======
+        // notification dibuat (database channel, notifiable borrower)
+        $this->assertSame($notifBefore + 1, DB::table('notifications')->count());
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_type' => $borrower->getMorphClass(),
+            'notifiable_id' => $borrower->id,
+            'type' => LoanNotification::class,
+        ]);
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_approve_rolls_back_when_second_step_fails(): void
@@ -49,6 +67,10 @@ class LoanTransactionTest extends TestCase
         $item = $this->item(['status' => 'tersedia']);
         $loan = Loan::factory()->for($borrower, 'user')->for($item)->create(['status' => 'menunggu', 'approved_by' => null]);
 
+<<<<<<< HEAD
+=======
+        $notifBefore = DB::table('notifications')->count();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $logBefore = ActivityLog::count();
 
         // Proses kedua (update item) gagal -> semua dibatalkan.
@@ -69,9 +91,15 @@ class LoanTransactionTest extends TestCase
         // Perubahan pertama (loan -> dipinjam + approved_by) DIBATALKAN.
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'menunggu', 'approved_by' => null]);
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'tersedia']);
+<<<<<<< HEAD
         // Tidak ada activity log yang tertinggal.
         $this->assertSame($logBefore, ActivityLog::count());
         $this->assertDatabaseCount('notifications', 0);
+=======
+        // Tidak ada activity log / notification yang tertinggal.
+        $this->assertSame($logBefore, ActivityLog::count());
+        $this->assertSame($notifBefore, DB::table('notifications')->count());
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_approve_rolls_back_when_activity_log_fails(): void
@@ -94,7 +122,11 @@ class LoanTransactionTest extends TestCase
             ActivityLog::flushEventListeners();
         }
 
+<<<<<<< HEAD
         // loan & item di-rollback ke semula.
+=======
+        // loan & item di-rollback ke semula; tidak ada notification.
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'menunggu', 'approved_by' => null]);
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'tersedia']);
         $this->assertDatabaseCount('notifications', 0);
@@ -107,6 +139,10 @@ class LoanTransactionTest extends TestCase
         $item = $this->item(['status' => 'dipinjam']);
         $loan = Loan::factory()->for($borrower, 'user')->for($item)->create(['status' => 'dipinjam', 'returned_at' => null]);
 
+<<<<<<< HEAD
+=======
+        $notifBefore = DB::table('notifications')->count();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $logBefore = ActivityLog::count();
 
         $this->actingAs($admin)->post(route('admin.loans.return', $loan))->assertSessionHas('status');
@@ -117,10 +153,17 @@ class LoanTransactionTest extends TestCase
         $this->assertNotNull($loan->returned_at);
         // item -> tersedia
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'tersedia']);
+<<<<<<< HEAD
         // activity log
         $this->assertSame($logBefore + 1, ActivityLog::count());
         $this->assertDatabaseHas('activity_logs', ['user_id' => $admin->id, 'title' => 'Pengembalian diproses']);
         $this->assertDatabaseCount('notifications', 0);
+=======
+        // activity log + notification
+        $this->assertSame($logBefore + 1, ActivityLog::count());
+        $this->assertDatabaseHas('activity_logs', ['user_id' => $admin->id, 'title' => 'Pengembalian diproses']);
+        $this->assertSame($notifBefore + 1, DB::table('notifications')->count());
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_return_rolls_back_when_a_later_step_fails(): void
@@ -130,6 +173,10 @@ class LoanTransactionTest extends TestCase
         $item = $this->item(['status' => 'dipinjam']);
         $loan = Loan::factory()->for($borrower, 'user')->for($item)->create(['status' => 'dipinjam', 'returned_at' => null]);
 
+<<<<<<< HEAD
+=======
+        $notifBefore = DB::table('notifications')->count();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $logBefore = ActivityLog::count();
 
         ActivityLog::creating(function () {
@@ -151,7 +198,11 @@ class LoanTransactionTest extends TestCase
         $this->assertNull($loan->returned_at);
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'dipinjam']);
         $this->assertSame($logBefore, ActivityLog::count());
+<<<<<<< HEAD
         $this->assertDatabaseCount('notifications', 0);
+=======
+        $this->assertSame($notifBefore, DB::table('notifications')->count());
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_activity_log_is_append_only_via_db_trigger(): void

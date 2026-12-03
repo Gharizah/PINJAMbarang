@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Loan;
+<<<<<<< HEAD
+=======
+use App\Notifications\LoanNotification;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,10 +21,19 @@ use Illuminate\View\View;
 class LoanController extends Controller
 {
     /**
+<<<<<<< HEAD
      * Semua pengajuan + filter status + pencarian.
      */
     public function index(Request $request): View
     {
+=======
+     * Semua pengajuan + filter status + pencarian + pagination.
+     */
+    public function index(Request $request): View
+    {
+        $this->authorize('viewAny', Loan::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $status = $request->string('status')->value();
         $status = in_array($status, ['menunggu', 'dipinjam', 'selesai', 'ditolak'], true) ? $status : null;
         $search = $request->string('search')->trim()->value();
@@ -37,7 +50,12 @@ class LoanController extends Controller
                 });
             })
             ->latest()
+<<<<<<< HEAD
             ->get();
+=======
+            ->paginate(15)
+            ->withQueryString();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
         return view('admin.loans.index', [
             'loans' => $loans,
@@ -55,11 +73,20 @@ class LoanController extends Controller
     /**
      * Setujui peminjaman (menunggu -> dipinjam) dalam SATU database transaction.
      *
+<<<<<<< HEAD
      * Atomic: loan->dipinjam + approved_by + item->dipinjam + activity log.
+=======
+     * Atomic: loan->dipinjam + approved_by + item->dipinjam + activity log + notification.
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
      * Jika proses kedua/langkah berikutnya gagal, SEMUA perubahan dibatalkan (rollback).
      */
     public function approve(Request $request, Loan $loan): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('approve', $loan);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         if ($loan->status !== 'menunggu') {
             return back()->with('error', 'Hanya peminjaman berstatus menunggu yang dapat disetujui.');
         }
@@ -82,6 +109,15 @@ class LoanController extends Controller
                 'message' => "Peminjaman {$loan->loan_code} disetujui; barang ".($item?->name ?? '').' jadi dipinjam.',
             ]);
 
+<<<<<<< HEAD
+=======
+            // 4. buat notification (synchronous database channel, ikut transaction)
+            $loan->user?->notifyNow(new LoanNotification(
+                $loan->fresh() ?? $loan,
+                'loan.approved',
+                "Peminjaman {$loan->loan_code} Anda disetujui.",
+            ));
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         });
 
         return back()->with('status', "Peminjaman {$loan->loan_code} disetujui.");
@@ -90,11 +126,20 @@ class LoanController extends Controller
     /**
      * Proses pengembalian (dipinjam -> selesai) dalam SATU database transaction.
      *
+<<<<<<< HEAD
      * Atomic: loan->selesai + returned_at + item->tersedia + activity log.
+=======
+     * Atomic: loan->selesai + returned_at + item->tersedia + activity log + notification.
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
      * Jika proses kedua/langkah berikutnya gagal, SEMUA perubahan dibatalkan (rollback).
      */
     public function returnLoan(Request $request, Loan $loan): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('processReturn', $loan);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         if ($loan->status !== 'dipinjam') {
             return back()->with('error', 'Hanya peminjaman berstatus dipinjam yang dapat diproses pengembaliannya.');
         }
@@ -117,6 +162,15 @@ class LoanController extends Controller
                 'message' => "Pengembalian {$loan->loan_code} diproses; barang ".($item?->name ?? '').' kembali tersedia.',
             ]);
 
+<<<<<<< HEAD
+=======
+            // 4. buat notification (synchronous database channel, ikut transaction)
+            $loan->user?->notifyNow(new LoanNotification(
+                $loan->fresh() ?? $loan,
+                'loan.returned',
+                "Pengembalian {$loan->loan_code} Anda diproses.",
+            ));
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         });
 
         return back()->with('status', "Pengembalian {$loan->loan_code} diproses.");
@@ -127,6 +181,11 @@ class LoanController extends Controller
      */
     public function reject(Request $request, Loan $loan): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('reject', $loan);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         if ($loan->status !== 'menunggu') {
             return back()->with('error', 'Hanya peminjaman berstatus menunggu yang dapat ditolak.');
         }

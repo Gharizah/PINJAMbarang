@@ -41,6 +41,7 @@
                 <x-textarea name="purpose" label="Tujuan Peminjaman" required rows="3" placeholder="Jelaskan tujuan..." />
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+<<<<<<< HEAD
                     <div>
                         <x-input name="borrow_date" type="date" label="Tanggal Pinjam" :value="old('borrow_date', now()->toDateString())" required />
                         <x-input name="borrow_time" type="time" label="Jam Pinjam" :value="old('borrow_time', now()->format('H:i'))" required />
@@ -49,6 +50,10 @@
                         <x-input name="return_date" type="date" label="Tanggal Kembali" :value="old('return_date', now()->addWeek()->toDateString())" required />
                         <x-input name="return_time" type="time" label="Jam Kembali" :value="old('return_time', now()->addWeek()->format('H:i'))" required />
                     </div>
+=======
+                    <x-input name="borrow_date" type="date" label="Tanggal Pinjam" :value="old('borrow_date', now()->toDateString())" required />
+                    <x-input name="return_date" type="date" label="Tanggal Kembali" :value="old('return_date', now()->addWeek()->toDateString())" required />
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                 </div>
 
                 <x-textarea name="notes" label="Catatan" rows="2" />

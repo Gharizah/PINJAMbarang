@@ -7,13 +7,21 @@ use App\Http\Requests\Admin\ItemRequest;
 use App\Models\Category;
 use App\Models\Item;
 use Illuminate\Database\Eloquent\Builder;
+<<<<<<< HEAD
+=======
+use Illuminate\Database\QueryException;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
+<<<<<<< HEAD
  * CRUD barang (data master). Hanya admin melalui middleware 'admin'.
+=======
+ * CRUD barang (data master). Hanya admin (middleware 'admin' + ItemPolicy).
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
  */
 class ItemController extends Controller
 {
@@ -38,10 +46,19 @@ class ItemController extends Controller
     private const DISK = 'public';
 
     /**
+<<<<<<< HEAD
      * Daftar barang + eager loading kategori + pencarian/filter/pengurutan.
      */
     public function index(Request $request): View
     {
+=======
+     * Daftar barang + eager loading kategori + pencarian/filter/pengurutan/pagination.
+     */
+    public function index(Request $request): View
+    {
+        $this->authorize('viewAny', Item::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $search = $request->string('search')->trim()->value();
         $categoryId = $request->integer('category') ?: null;
         $status = $request->string('status')->value();
@@ -60,7 +77,12 @@ class ItemController extends Controller
             ->when($categoryId, fn (Builder $query, int $id) => $query->where('category_id', $id))
             ->when($status, fn (Builder $query, string $value) => $query->where('status', $value))
             ->tap(fn (Builder $query) => $this->applySort($query, $sort))
+<<<<<<< HEAD
             ->get();
+=======
+            ->paginate(15)
+            ->withQueryString();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
         return view('admin.items.index', [
             'items' => $items,
@@ -79,6 +101,11 @@ class ItemController extends Controller
      */
     public function create(): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('create', Item::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.items.create', [
             'categories' => Category::query()->orderBy('name')->get(),
         ]);
@@ -89,6 +116,11 @@ class ItemController extends Controller
      */
     public function store(ItemRequest $request): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('create', Item::class);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $data = $this->extractData($request);
 
         // Upload foto (opsional)
@@ -107,6 +139,11 @@ class ItemController extends Controller
      */
     public function show(Item $item): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('view', $item);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.items.show', [
             'item' => $item->load('category')
                 ->loadCount(['loans', 'loans as active_loans_count' => fn (Builder $q) => $q->where('status', 'dipinjam')])
@@ -119,6 +156,11 @@ class ItemController extends Controller
      */
     public function edit(Item $item): View
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('update', $item);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         return view('admin.items.edit', [
             'item' => $item,
             'categories' => Category::query()->orderBy('name')->get(),
@@ -130,6 +172,11 @@ class ItemController extends Controller
      */
     public function update(ItemRequest $request, Item $item): RedirectResponse
     {
+<<<<<<< HEAD
+=======
+        $this->authorize('update', $item);
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $data = $this->extractData($request);
 
         // Foto baru di-upload -> hapus lama + ganti. Tidak ada upload baru -> pertahankan lama (hapus kalau remove_photo).
@@ -147,6 +194,7 @@ class ItemController extends Controller
     }
 
     /**
+<<<<<<< HEAD
      * Keluarkan barang dari katalog tanpa menghapus riwayat peminjaman.
      */
     public function destroy(Item $item): RedirectResponse
@@ -160,6 +208,29 @@ class ItemController extends Controller
 
         return redirect()->route('admin.items.index')
             ->with('status', 'Barang dihapus dari katalog. Riwayat peminjaman tetap disimpan.');
+=======
+     * Remove the specified resource from storage.
+     * Tidak boleh dihapus jika barang masih dipinjam.
+     */
+    public function destroy(Item $item): RedirectResponse
+    {
+        $this->authorize('delete', $item);
+
+        // Pembatasan penghapusan jika barang masih dipinjam.
+        if ($this->isCurrentlyBorrowed($item)) {
+            return back()->with('error', 'Barang masih dipinjam, tidak dapat dihapus.');
+        }
+
+        try {
+            $this->deletePhoto($item->photo);
+            $item->delete();
+        } catch (QueryException $e) {
+            // Fallback DB restrictOnDelete (mis. masih ada data peminjaman).
+            return back()->with('error', 'Barang tidak dapat dihapus karena masih memiliki data peminjaman.');
+        }
+
+        return redirect()->route('admin.items.index')->with('status', 'Barang berhasil dihapus.');
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     /**
@@ -217,11 +288,20 @@ class ItemController extends Controller
     }
 
     /**
+<<<<<<< HEAD
      * Pengajuan masih berjalan atau barang belum dikembalikan?
      */
     private function hasUnfinishedLoans(Item $item): bool
     {
         return $item->loans()->whereIn('status', ['menunggu', 'dipinjam'])->exists();
+=======
+     * Barang sedang dipinjam? (status barang + loan aktif 'dipinjam')
+     */
+    private function isCurrentlyBorrowed(Item $item): bool
+    {
+        return $item->status === 'dipinjam'
+            || $item->loans()->where('status', 'dipinjam')->exists();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     /**

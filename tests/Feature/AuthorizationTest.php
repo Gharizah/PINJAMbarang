@@ -20,6 +20,7 @@ class AuthorizationTest extends TestCase
         $this->actingAs($user)->get(route('admin.dashboard'))->assertForbidden();
     }
 
+<<<<<<< HEAD
     public function test_admin_management_routes_are_protected_by_middleware(): void
     {
         $user = User::factory()->create(['role' => User::ROLE_USER]);
@@ -50,6 +51,8 @@ class AuthorizationTest extends TestCase
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'menunggu']);
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_admin_can_access_admin_dashboard(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
@@ -102,7 +105,11 @@ class AuthorizationTest extends TestCase
 
         // DELETE
         $this->actingAs($admin)->delete(route('admin.items.destroy', $item))->assertRedirect(route('admin.items.index'));
+<<<<<<< HEAD
         $this->assertSoftDeleted('items', ['id' => $item->id]);
+=======
+        $this->assertDatabaseMissing('items', ['id' => $item->id]);
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_user_can_view_own_loan(): void
@@ -127,15 +134,24 @@ class AuthorizationTest extends TestCase
         $user = User::factory()->create();
         $other = User::factory()->create();
 
+<<<<<<< HEAD
         $ownLoans = Loan::factory()->for($user, 'user')->count(16)->create();
+=======
+        $ownLoan = Loan::factory()->for($user, 'user')->create();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         Loan::factory()->for($other, 'user')->create();
 
         $response = $this->actingAs($user)->get(route('loans.index'))->assertOk();
 
         $loans = $response->viewData('loans');
+<<<<<<< HEAD
         $this->assertCount(16, $loans);
         $this->assertTrue($loans->every(fn (Loan $loan) => $loan->user_id === $user->id));
         $response->assertSee('data-datatable', false);
+=======
+        $this->assertCount(1, $loans);
+        $this->assertTrue($loans->contains($ownLoan));
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_admin_can_view_any_loan(): void

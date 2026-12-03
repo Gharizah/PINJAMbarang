@@ -14,7 +14,11 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
+<<<<<<< HEAD
      * Daftar user + peminjaman count.
+=======
+     * Daftar user + peminjaman count + pagination.
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
      */
     public function index(): View
     {
@@ -22,7 +26,11 @@ class UserController extends Controller
             'users' => User::query()
                 ->withCount('loans')
                 ->orderBy('name')
+<<<<<<< HEAD
                 ->get(),
+=======
+                ->paginate(15),
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         ]);
     }
 

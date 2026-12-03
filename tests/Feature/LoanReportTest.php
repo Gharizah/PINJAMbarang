@@ -31,6 +31,7 @@ class LoanReportTest extends TestCase
     public function test_report_columns(): void
     {
         $this->assertSame([
+<<<<<<< HEAD
             'Kode Peminjaman', 'Nama Peminjam', 'Nama Barang', 'Kategori', 'Tanggal dan Jam Peminjaman',
             'Rencana Tanggal dan Jam Pengembalian', 'Tanggal Pengembalian Aktual', 'Tujuan Peminjaman', 'Status', 'Nama Approver',
         ], LoanReport::headings());
@@ -51,6 +52,13 @@ class LoanReportTest extends TestCase
         $this->assertSame('2026-03-10 16:45', $row['rencana_tanggal_pengembalian']);
     }
 
+=======
+            'Kode Peminjaman', 'Nama Peminjam', 'Nama Barang', 'Kategori', 'Tanggal Peminjaman',
+            'Rencana Tanggal Pengembalian', 'Tanggal Pengembalian Aktual', 'Tujuan Peminjaman', 'Status', 'Nama Approver',
+        ], LoanReport::headings());
+    }
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_report_web_page_renders_with_filters(): void
     {
         $admin = $this->admin();
@@ -61,6 +69,7 @@ class LoanReportTest extends TestCase
             ->assertOk()->assertViewHas('loans', fn ($l) => $l->count() === 1);
     }
 
+<<<<<<< HEAD
     public function test_report_keeps_item_details_after_item_is_removed_from_catalog(): void
     {
         $admin = $this->admin();
@@ -73,6 +82,8 @@ class LoanReportTest extends TestCase
             ->assertSee($itemName);
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_filters_apply_identically_to_web_and_excel(): void
     {
         Excel::fake();

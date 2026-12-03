@@ -3,6 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\ActivityLog;
+<<<<<<< HEAD
+=======
+use App\Models\Announcement;
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Loan;
@@ -117,16 +121,35 @@ class ModelRelationshipsTest extends TestCase
         $this->assertSame('Proyektor Epson', $results->first()->name);
     }
 
+<<<<<<< HEAD
+=======
+    public function test_announcement_active_scope(): void
+    {
+        Announcement::factory()->create(['status' => 'aktif']);
+        Announcement::factory()->create(['status' => 'arsip']);
+
+        $this->assertCount(1, Announcement::query()->active()->get());
+    }
+
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_factories_create_valid_models(): void
     {
         $category = Category::factory()->create();
         $item = Item::factory()->create();
         $loan = Loan::factory()->create();
+<<<<<<< HEAD
+=======
+        $announcement = Announcement::factory()->create();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $log = ActivityLog::factory()->create();
 
         $this->assertModelExists($category);
         $this->assertModelExists($item);
         $this->assertModelExists($loan);
+<<<<<<< HEAD
+=======
+        $this->assertModelExists($announcement);
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         $this->assertModelExists($log);
     }
 }

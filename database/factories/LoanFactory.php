@@ -26,9 +26,13 @@ class LoanFactory extends Factory
             'user_id' => User::factory(),
             'borrower_name' => fake()->name(),
             'borrow_date' => fake()->dateTimeBetween('-1 week', 'now')->format('Y-m-d'),
+<<<<<<< HEAD
             'borrow_time' => '09:00:00',
             'return_date' => fake()->dateTimeBetween('now', '+2 weeks')->format('Y-m-d'),
             'return_time' => '17:00:00',
+=======
+            'return_date' => fake()->dateTimeBetween('now', '+2 weeks')->format('Y-m-d'),
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             'returned_at' => null,
             'purpose' => fake()->sentence(),
             'notes' => fake()->optional()->sentence(),

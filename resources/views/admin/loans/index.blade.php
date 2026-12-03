@@ -32,8 +32,13 @@
             <x-empty-state title="Tidak ada peminjaman" message="Belum ada pengajuan sesuai filter." />
         @else
             <div class="table-wrapper">
+<<<<<<< HEAD
                 <table class="table" data-datatable>
                     <thead><tr><th>Kode</th><th>Peminjam</th><th>Barang</th><th>Kategori</th><th>Pinjam</th><th>Kembali</th><th>Status</th><th class="text-right" data-orderable="false">Aksi</th></tr></thead>
+=======
+                <table class="table">
+                    <thead><tr><th>Kode</th><th>Peminjam</th><th>Barang</th><th>Kategori</th><th>Pinjam</th><th>Kembali</th><th>Status</th><th class="text-right">Aksi</th></tr></thead>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                     <tbody>
                         @foreach ($loans as $loan)
                             <tr>
@@ -41,8 +46,13 @@
                                 <td>{{ $loan->user?->name }}<div class="text-xs text-app-muted">{{ $loan->borrower_name }}</div></td>
                                 <td>{{ $loan->item?->name }}</td>
                                 <td>{{ $loan->item?->category?->name ?? '-' }}</td>
+<<<<<<< HEAD
                                 <td class="whitespace-nowrap">{{ $loan->borrow_date?->format('d M Y') }}{{ $loan->borrow_time ? ' · '.substr($loan->borrow_time, 0, 5) : '' }}</td>
                                 <td class="whitespace-nowrap">{{ $loan->return_date?->format('d M Y') }}{{ $loan->return_time ? ' · '.substr($loan->return_time, 0, 5) : '' }}</td>
+=======
+                                <td class="whitespace-nowrap">{{ $loan->borrow_date?->format('d M Y') }}</td>
+                                <td class="whitespace-nowrap">{{ $loan->return_date?->format('d M Y') }}</td>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                                 <td><x-badge :status="$loan->status" /></td>
                                 <td class="text-right whitespace-nowrap">
                                     @if ($loan->status === 'menunggu')
@@ -65,6 +75,10 @@
                     </tbody>
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="pagination">{{ $loans->links() }}</div>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         @endif
     </x-card>
 @endsection

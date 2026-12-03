@@ -53,8 +53,13 @@
             <x-empty-state title="Belum ada barang" :action="route('admin.items.create')" action-label="Tambah Barang" />
         @else
             <div class="table-wrapper">
+<<<<<<< HEAD
                 <table class="table" data-datatable>
                     <thead><tr><th data-orderable="false">Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Pemilik</th><th>Status</th><th>Peminjaman</th><th class="text-right" data-orderable="false">Aksi</th></tr></thead>
+=======
+                <table class="table">
+                    <thead><tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Pemilik</th><th>Status</th><th>Peminjaman</th><th class="text-right">Aksi</th></tr></thead>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                     <tbody>
                         @foreach ($items as $item)
                             <tr>
@@ -79,7 +84,11 @@
                                     <x-confirm-modal
                                         id="delete-item-{{ $item->id }}"
                                         title="Hapus barang?"
+<<<<<<< HEAD
                                         message="Barang '{{ $item->name }}' akan dikeluarkan dari katalog. Riwayat peminjaman tetap disimpan. Barang dengan pengajuan menunggu atau peminjaman aktif tidak dapat dihapus."
+=======
+                                        message="Barang '{{ $item->name }}' akan dihapus permanen. Barang yang masih dipinjam tidak dapat dihapus."
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
                                         confirm-label="Ya, hapus"
                                         :action="route('admin.items.destroy', $item)"
                                         method="DELETE"
@@ -90,6 +99,10 @@
                     </tbody>
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="pagination">{{ $items->links() }}</div>
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         @endif
     </x-card>
 @endsection

@@ -36,7 +36,11 @@ class ItemCrudTest extends TestCase
         ], $overrides);
     }
 
+<<<<<<< HEAD
     public function test_admin_can_list_all_items_with_eager_loaded_category_for_datatables(): void
+=======
+    public function test_admin_can_list_items_with_eager_loaded_category_and_pagination(): void
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     {
         $admin = $this->admin();
         Item::factory()->for(Category::factory())->count(20)->create();
@@ -44,9 +48,15 @@ class ItemCrudTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.items.index'))->assertOk();
         $items = $response->viewData('items');
 
+<<<<<<< HEAD
         $this->assertSame(20, $items->count());
         $this->assertTrue($items->every(fn (Item $item) => $item->relationLoaded('category')));
         $response->assertSee('data-datatable', false);
+=======
+        $this->assertSame(15, $items->count());
+        $this->assertSame(2, $items->lastPage());
+        $this->assertTrue($items->every(fn (Item $item) => $item->relationLoaded('category')));
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_admin_can_filter_search_and_sort_items(): void
@@ -185,7 +195,11 @@ class ItemCrudTest extends TestCase
         Storage::disk('public')->assertMissing($oldPath);
     }
 
+<<<<<<< HEAD
     public function test_admin_can_remove_unused_item_from_catalog(): void
+=======
+    public function test_admin_can_delete_unused_item(): void
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     {
         Storage::fake('public');
         $admin = $this->admin();
@@ -194,6 +208,7 @@ class ItemCrudTest extends TestCase
         $this->actingAs($admin)->delete(route('admin.items.destroy', $item))
             ->assertRedirect(route('admin.items.index'))->assertSessionHas('status');
 
+<<<<<<< HEAD
         $this->assertSoftDeleted('items', ['id' => $item->id]);
     }
 
@@ -215,6 +230,9 @@ class ItemCrudTest extends TestCase
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'item_id' => $item->id]);
         $this->assertSame($item->id, $loan->fresh()->item->id);
         $this->actingAs($admin)->get(route('admin.items.index'))->assertDontSee('Barang Rusak');
+=======
+        $this->assertDatabaseMissing('items', ['id' => $item->id]);
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_item_cannot_be_deleted_when_currently_borrowed(): void
@@ -232,12 +250,15 @@ class ItemCrudTest extends TestCase
         Loan::factory()->for($item2)->for($user, 'user')->create(['status' => 'dipinjam']);
         $this->actingAs($admin)->delete(route('admin.items.destroy', $item2))->assertSessionHas('error');
         $this->assertDatabaseHas('items', ['id' => $item2->id]);
+<<<<<<< HEAD
 
         // Pengajuan yang masih menunggu juga harus diselesaikan sebelum barang dihapus.
         $item3 = Item::factory()->for(Category::factory())->create(['status' => 'tersedia']);
         Loan::factory()->for($item3)->for($user, 'user')->create(['status' => 'menunggu']);
         $this->actingAs($admin)->delete(route('admin.items.destroy', $item3))->assertSessionHas('error');
         $this->assertDatabaseHas('items', ['id' => $item3->id]);
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_item_crud_is_admin_only(): void

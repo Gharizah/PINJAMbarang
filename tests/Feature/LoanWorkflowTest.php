@@ -23,18 +23,26 @@ class LoanWorkflowTest extends TestCase
         $user = User::factory()->create(['name' => 'Budi']);
         $item = $this->item();
 
+<<<<<<< HEAD
         $this->actingAs($user)->get(route('loans.create', ['item' => $item->id]))
             ->assertOk()
             ->assertSee('name="borrow_time"', false)
             ->assertSee('name="return_time"', false);
+=======
+        $this->actingAs($user)->get(route('loans.create', ['item' => $item->id]))->assertOk();
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
         $response = $this->actingAs($user)->post(route('loans.store'), [
             'item_id' => $item->id,
             'borrower_name' => 'Budi Santoso',
             'borrow_date' => now()->toDateString(),
+<<<<<<< HEAD
             'borrow_time' => '09:15',
             'return_date' => now()->addWeek()->toDateString(),
             'return_time' => '16:45',
+=======
+            'return_date' => now()->addWeek()->toDateString(),
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
             'purpose' => 'Praktikum kelas XII',
             'responsibility' => '1',
             'notes' => 'Catatan',
@@ -49,6 +57,7 @@ class LoanWorkflowTest extends TestCase
         $this->assertSame($user->id, $loan->user_id);
     }
 
+<<<<<<< HEAD
     public function test_new_loan_request_does_not_create_notifications(): void
     {
         $user = User::factory()->create();
@@ -67,6 +76,8 @@ class LoanWorkflowTest extends TestCase
         $this->assertDatabaseCount('notifications', 0);
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_cannot_submit_loan_for_unavailable_item(): void
     {
         $user = User::factory()->create();
@@ -74,13 +85,18 @@ class LoanWorkflowTest extends TestCase
 
         $this->actingAs($user)->post(route('loans.store'), [
             'item_id' => $item->id, 'borrower_name' => 'X', 'borrow_date' => now()->toDateString(),
+<<<<<<< HEAD
             'borrow_time' => '09:00', 'return_date' => now()->addWeek()->toDateString(),
             'return_time' => '17:00', 'purpose' => 'X', 'responsibility' => '1',
+=======
+            'return_date' => now()->addWeek()->toDateString(), 'purpose' => 'X', 'responsibility' => '1',
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
         ])->assertSessionHas('error');
 
         $this->assertDatabaseCount('loans', 0);
     }
 
+<<<<<<< HEAD
     public function test_return_time_must_follow_borrow_time(): void
     {
         $user = User::factory()->create();
@@ -104,6 +120,8 @@ class LoanWorkflowTest extends TestCase
         $this->assertDatabaseCount('loans', 0);
     }
 
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     public function test_user_sees_own_loan_status(): void
     {
         $user = User::factory()->create();
@@ -129,11 +147,15 @@ class LoanWorkflowTest extends TestCase
         $user = User::factory()->create();
         $loan = Loan::factory()->for($user, 'user')->for($this->item())->create(['status' => 'dipinjam']);
 
+<<<<<<< HEAD
         $this->actingAs($user)
             ->from(route('loans.index'))
             ->post(route('loans.cancel', $loan))
             ->assertRedirect(route('loans.index'))
             ->assertSessionHas('error', 'Hanya peminjaman berstatus menunggu yang dapat dibatalkan.');
+=======
+        $this->actingAs($user)->post(route('loans.cancel', $loan))->assertForbidden(); // policy cancel false untuk non-menunggu
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
 
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'dipinjam']);
     }
@@ -173,7 +195,10 @@ class LoanWorkflowTest extends TestCase
 
         $this->assertDatabaseHas('loans', ['id' => $loan->id, 'status' => 'dipinjam', 'approved_by' => $admin->id]);
         $this->assertDatabaseHas('items', ['id' => $item->id, 'status' => 'dipinjam']); // barang jadi dipinjam
+<<<<<<< HEAD
         $this->assertDatabaseCount('notifications', 0);
+=======
+>>>>>>> b627ade3706947cba95ec001c7d35cd71ec90036
     }
 
     public function test_admin_can_reject_pending_loan(): void
